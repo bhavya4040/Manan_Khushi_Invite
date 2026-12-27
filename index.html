@@ -21,6 +21,8 @@
       --gold-dark: #9c7221;
       --marigold: #f28c28;
       --amber: #ffb84d;
+      --crimson: #8c1d2e;
+      --royal-blue: #1e4d82;
       --ivory: #fffdf7;
       --ivory-warm: #f7f1e1;
       --sage-soft: #d7f2e6;
@@ -42,9 +44,9 @@
     body {
       font-family: 'Poppins', 'Noto Serif Devanagari', sans-serif;
       background:
-        radial-gradient(circle at 15% 10%, rgba(224, 184, 92, 0.18), transparent 40%),
-        radial-gradient(circle at 85% 28%, rgba(28, 138, 104, 0.28), transparent 42%),
-        radial-gradient(circle at 50% 68%, rgba(242, 140, 40, 0.12), transparent 45%),
+        radial-gradient(circle at 15% 10%, rgba(224, 184, 92, 0.2), transparent 40%),
+        radial-gradient(circle at 85% 28%, rgba(28, 138, 104, 0.3), transparent 42%),
+        radial-gradient(circle at 50% 68%, rgba(242, 140, 40, 0.14), transparent 45%),
         linear-gradient(180deg, #041914 0%, #093529 30%, #0d4234 62%, #051e17 100%);
       color: var(--ivory);
       overflow-x: hidden;
@@ -53,9 +55,10 @@
     body.lang-hi { font-family: 'Noto Serif Devanagari', 'Poppins', serif; }
     body.locked { overflow: hidden; height: 100vh; }
 
+    /* Floating Controls */
     #music-toggle {
       position: fixed; top: 14px; left: 14px; z-index: 400; width: 42px; height: 42px;
-      border-radius: 50%; border: 1.5px solid var(--gold); background: rgba(4, 25, 20, 0.85);
+      border-radius: 50%; border: 1.5px solid var(--gold); background: rgba(4, 25, 20, 0.88);
       color: var(--gold-light); font-size: 18px; display: flex; align-items: center;
       justify-content: center; cursor: pointer; backdrop-filter: blur(12px);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
@@ -66,12 +69,24 @@
       border-radius: 50%; border: 2px solid var(--gold);
       background: linear-gradient(135deg, #0d4a3a, #176b54); color: var(--gold-light);
       font-size: 24px; display: flex; align-items: center; justify-content: center; cursor: pointer;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48), 0 0 16px rgba(224, 184, 92, 0.35);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48), 0 0 16px rgba(224, 184, 92, 0.4);
+      transition: transform 0.18s ease;
     }
+    .varsha-fab:active { transform: scale(0.9); }
+
+    .glitter-fab {
+      position: fixed; bottom: 18px; right: 16px; z-index: 400; width: 50px; height: 50px;
+      border-radius: 50%; border: 2px solid var(--gold);
+      background: linear-gradient(135deg, #1b5c8c, #0e3554); color: var(--gold-light);
+      font-size: 22px; display: flex; align-items: center; justify-content: center; cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), 0 0 16px rgba(255, 240, 189, 0.42);
+      transition: transform 0.18s ease;
+    }
+    .glitter-fab:active { transform: scale(0.9); }
 
     .lang-toggle {
       position: fixed; top: 14px; right: 16px; z-index: 400; display: flex; gap: 2px;
-      background: rgba(4, 25, 20, 0.85); backdrop-filter: blur(12px);
+      background: rgba(4, 25, 20, 0.88); backdrop-filter: blur(12px);
       border: 1.5px solid var(--gold); border-radius: 999px; padding: 4px 6px;
       box-shadow: 0 8px 24px rgba(0,0,0,0.45);
     }
@@ -90,11 +105,13 @@
       100% { transform: translateY(108vh) translateX(var(--drift, 40px)) rotate(var(--spin, 420deg)) scale(1.06); opacity: 0; }
     }
 
-    /* Royal Ceremonial White & Gold Elephants Opening */
+    /* 100% Solid Royal Opening Backdrop (No Bleed-Through) */
     #opening-overlay {
       position: fixed; inset: 0; z-index: 300; display: flex; align-items: center; justify-content: center;
       overflow: hidden;
-      background: radial-gradient(ellipse at 50% 28%, rgba(22, 117, 90, 0.85) 0%, rgba(7, 41, 32, 0.96) 58%, #03120e 100%);
+      background: #041c15;
+      background-image: radial-gradient(circle at 50% 24%, #146951 0%, #093d2f 48%, #041c15 100%);
+      opacity: 1;
       transition: opacity 0.95s ease, visibility 0.95s ease;
     }
     #opening-overlay.done { opacity: 0; visibility: hidden; pointer-events: none; }
@@ -136,20 +153,20 @@
       animation: pulseCta 1.9s ease-in-out infinite;
     }
     @keyframes pulseCta { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
-
-    main { position: relative; z-index: 10; width: 100%; max-width: 520px; margin: 0 auto; padding-bottom: 72px; }
+    
+        main { position: relative; z-index: 10; width: 100%; max-width: 520px; margin: 0 auto; padding-bottom: 72px; }
 
     .stage-hero {
       position: relative; min-height: 92vh; display: flex; flex-direction: column;
       align-items: center; justify-content: center; padding: 78px 22px 54px; text-align: center;
       overflow: hidden;
-      background: radial-gradient(ellipse at 50% 0%, rgba(255, 240, 189, 0.34) 0%, rgba(20, 122, 92, 0.22) 42%, transparent 74%),
+      background: radial-gradient(ellipse at 50% 0%, rgba(255, 240, 189, 0.36) 0%, rgba(20, 122, 92, 0.24) 42%, transparent 74%),
                   linear-gradient(180deg, #041914 0%, #0d4637 52%, #06241c 100%);
     }
     .hero-inner { position: relative; z-index: 2; }
     .inv-item { display: inline-block; white-space: nowrap; margin: 2px 8px; }
     .invocation-row { font-family: 'Noto Serif Devanagari', serif; font-size: 14px; line-height: 1.8; color: var(--gold-light); display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 8px; margin-bottom: 14px; }
-    .hero-eyebrow { display: inline-block; padding: 5px 16px; border-radius: 999px; border: 1px solid rgba(224, 184, 92, 0.55); background: rgba(224, 184, 92, 0.12); font-size: 14px; font-weight: 600; color: var(--gold-light); margin-bottom: 14px; }
+    .hero-eyebrow { display: inline-block; padding: 5px 16px; border-radius: 999px; border: 1px solid rgba(224, 184, 92, 0.55); background: rgba(224, 184, 92, 0.14); font-size: 14px; font-weight: 600; color: var(--gold-light); margin-bottom: 14px; }
     .hero-title { font-family: 'Great Vibes', cursive; font-size: clamp(60px, 16vw, 88px); line-height: 1.04; background: linear-gradient(180deg, #fff9e6 0%, #f0cf7b 52%, #bd8d2c 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 6px 26px rgba(0, 0, 0, 0.65)); }
     .hero-amp { font-size: 0.7em; display: block; margin: -6px 0; }
     .gold-rule { width: 124px; height: 1.5px; margin: 18px auto; background: linear-gradient(90deg, transparent, var(--gold-light), var(--marigold), var(--gold-light), transparent); }
@@ -162,16 +179,20 @@
     .lace-divider { height: 22px; width: 100%; background-image: radial-gradient(circle at 12px 0, transparent 10px, var(--gold) 10.5px, var(--gold) 11.5px, var(--ivory) 12px); background-size: 24px 22px; background-repeat: repeat-x; }
     .velvet-section { padding: 30px 18px; position: relative; }
 
+    /* Vibrant Inside Cards */
     .letter-card {
-      background: linear-gradient(180deg, #fffdf9 0%, var(--ivory-warm) 100%);
+      background:
+        radial-gradient(circle at 0% 0%, rgba(242, 140, 40, 0.14), transparent 40%),
+        radial-gradient(circle at 100% 100%, rgba(19, 109, 85, 0.14), transparent 44%),
+        linear-gradient(180deg, #fffdf7 0%, #f8efd8 100%);
       color: var(--ink); border-radius: 22px; padding: 34px 34px 34px 20px;
-      border: 1.5px solid rgba(224, 184, 92, 0.82);
-      box-shadow: var(--shadow-royal), inset 0 0 0 6px rgba(13, 74, 58, 0.08);
+      border: 2px solid #d9b04f; border-top: 6px solid #0e5945;
+      box-shadow: 0 20px 48px rgba(2, 18, 13, 0.55), inset 0 0 0 5px rgba(217, 176, 79, 0.16);
       text-align: center; position: relative; overflow: hidden;
     }
     .emerald-card {
-      background: radial-gradient(circle at 85% 12%, rgba(242, 140, 40, 0.2), transparent 45%), linear-gradient(160deg, #0e4a39 0%, #05211a 100%);
-      border: 1.5px solid rgba(224, 184, 92, 0.65); border-radius: 22px;
+      background: radial-gradient(circle at 85% 12%, rgba(242, 140, 40, 0.22), transparent 45%), linear-gradient(160deg, #0e4a39 0%, #05211a 100%);
+      border: 1.5px solid rgba(224, 184, 92, 0.72); border-radius: 22px;
       padding: 26px 16px; box-shadow: var(--shadow-royal); text-align: center; margin-bottom: 24px;
     }
 
@@ -182,18 +203,36 @@
     .mantra-box { font-family: 'Noto Serif Devanagari', serif; font-size: 15.5px; line-height: 1.85; color: var(--ink); background: rgba(13, 74, 58, 0.08); border: 1px solid rgba(224, 184, 92, 0.58); border-radius: 14px; padding: 16px 14px; margin-top: 12px; }
     .mantra-inv-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 6px; margin-bottom: 8px; }
     .couple-grid { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 22px; }
-    .person-box { padding: 18px 14px; border-radius: 16px; background: #ffffff; border: 1.2px solid rgba(224, 184, 92, 0.55); box-shadow: 0 8px 22px rgba(4, 25, 20, 0.08); }
+    .person-box { padding: 18px 14px; border-radius: 16px; background: linear-gradient(145deg, #ffffff 0%, #f2fbf6 100%); border: 1.5px solid #d9b04f; border-left: 5px solid #166a53; box-shadow: 0 8px 22px rgba(4, 25, 20, 0.08); }
     .person-name { font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif; font-size: 30px; font-weight: 700; color: var(--bg-emerald); margin-bottom: 6px; }
     .person-lineage { font-size: 16.5px; line-height: 1.85; color: var(--ink); text-align: center; }
     .pair { display: inline-block; white-space: nowrap; }
     .letter-quote { font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif; font-size: 19px; line-height: 1.85; color: var(--ink); font-weight: 500; margin-top: 18px; text-align: center; }
 
-    /* Spin the Wheel */
-    .wheel-container { position: relative; width: 266px; height: 266px; margin: 18px auto 14px; }
-    .wheel-pointer { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 26px solid var(--marigold); z-index: 5; }
-    #spin-wheel-canvas { width: 266px; height: 266px; border-radius: 50%; border: 4px solid var(--gold); box-shadow: 0 12px 30px rgba(4, 25, 20, 0.28); transition: transform 4.2s cubic-bezier(0.14, 0.85, 0.18, 1); }
+    /* Interactive Fun Action Buttons */
+    .fun-btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
+    .fun-action-btn {
+      display: inline-flex; align-items: center; gap: 7px; padding: 10px 18px;
+      border-radius: 999px; border: 1.5px solid #e0b85c;
+      font-family: 'Noto Serif Devanagari', 'Poppins', sans-serif;
+      font-size: 14px; font-weight: 600; cursor: pointer;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18); transition: transform 0.18s ease;
+    }
+    .fun-action-btn:active { transform: scale(0.93); }
+    .btn-blessings { background: linear-gradient(135deg, #ffe7c2, #ffb86c); color: #5c2204; }
+    .btn-glitter { background: linear-gradient(135deg, #0d4a3a, #19755c); color: #fff0bd; }
+
+    /* Glittery Spin the Wheel */
+    .wheel-container {
+      position: relative; width: 282px; height: 282px; margin: 18px auto 14px;
+      padding: 8px; border-radius: 50%;
+      background: conic-gradient(#fff3c4, #d4a139, #f28c28, #fff3c4, #167a5f, #fff3c4, #d4a139);
+      box-shadow: 0 0 28px rgba(242, 184, 75, 0.55), 0 14px 30px rgba(0, 0, 0, 0.32);
+    }
+    .wheel-pointer { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 26px solid var(--crimson); z-index: 5; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.35)); }
+    #spin-wheel-canvas { width: 266px; height: 266px; border-radius: 50%; border: 3px solid #fff6d1; transition: transform 4.2s cubic-bezier(0.14, 0.85, 0.18, 1); }
     .wheel-hub { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 68px; height: 68px; border-radius: 50%; border: 3px solid var(--gold-light); background: linear-gradient(135deg, #0d4a3a, #05211a); color: var(--gold-light); font-weight: 700; font-size: 13px; cursor: pointer; z-index: 6; }
-    .spin-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 26px; border-radius: 999px; border: 1.5px solid var(--gold); background: linear-gradient(135deg, #f28c28, #d45d2a); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .spin-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 26px; border-radius: 999px; border: 1.5px solid var(--gold); background: linear-gradient(135deg, #f28c28, #d45d2a); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 20px rgba(212, 93, 42, 0.35); }
     .date-reveal-banner { display: none; margin-top: 16px; padding: 16px 14px; border-radius: 16px; background: linear-gradient(135deg, #0d4a3a, #072c22); border: 1.5px solid var(--gold); color: var(--gold-light); }
     .date-reveal-banner.show { display: block; }
     .revealed-date-text { font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif; font-size: 28px; font-weight: 700; }
@@ -208,21 +247,34 @@
     .ics-wrap.revealed { opacity: 1; }
     .ics-btn { display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid var(--gold); background: linear-gradient(135deg, #0d4a3a, #176b54); color: var(--gold-light); font-size: 14.5px; font-weight: 600; padding: 11px 22px; border-radius: 999px; cursor: pointer; }
 
+    /* Alternating Vibrant Itinerary Cards */
     .day-badge { display: inline-block; margin: 6px auto 16px; padding: 10px 24px; border-radius: 999px; background: linear-gradient(135deg, #0d4a3a, #166b54); color: var(--gold-light); font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif; font-size: 22px; font-weight: 700; border: 1.2px solid var(--gold); }
-    .timeline-item { text-align: center; padding: 18px 16px; margin: 14px auto; max-width: 370px; background: linear-gradient(160deg, #ffffff, #ebf6f0); border: 1.2px solid rgba(224, 184, 92, 0.65); border-radius: 18px; }
+    .timeline-item { text-align: center; padding: 18px 16px; margin: 14px auto; max-width: 370px; background: linear-gradient(135deg, #fffaf0 0%, #eaf8f1 100%); border: 1.5px solid #d9b04f; border-radius: 18px; box-shadow: 0 8px 22px rgba(10, 54, 42, 0.14); }
+    .timeline-item:nth-of-type(even) { background: linear-gradient(135deg, #fff6ea 0%, #ffebd6 100%); border-color: #eb8a35; }
     .tl-emoji { font-size: 28px; line-height: 1; margin-bottom: 6px; }
     .tl-time { display: inline-block; font-size: 14px; font-weight: 600; color: #c25517; padding: 4px 14px; border-radius: 999px; background: rgba(242, 140, 40, 0.16); margin-bottom: 6px; }
     .tl-name { font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif; font-size: 25px; font-weight: 700; color: var(--ink); line-height: 1.3; }
     .tl-sub { display: block; font-size: 16px; font-weight: 500; color: var(--ink-soft); margin-top: 2px; }
 
+    /* Clean Gold-Framed Videos (No Black Borders) */
     .ev-title { font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif; font-size: 33px; font-weight: 700; color: var(--gold-light); }
     .ev-meta { font-size: 16px; color: var(--sage-soft); margin: 4px 0 14px; }
-    .video-frame { position: relative; width: 100%; aspect-ratio: 9 / 16; max-height: 520px; border-radius: 16px; overflow: hidden; background: #041914; border: 1.5px solid var(--gold); }
-    .video-frame iframe, .video-frame video { width: 100%; height: 100%; border: 0; object-fit: cover; display: block; }
-    .ev-note { font-size: 16px; color: var(--sage-soft); margin-top: 12px; line-height: 1.7; }
+    .video-frame {
+      position: relative; width: 100%; max-width: 340px; aspect-ratio: 9 / 16;
+      margin: 0 auto; border-radius: 20px; overflow: hidden;
+      background: linear-gradient(160deg, #0b3f31, #06251c);
+      border: 2.5px solid #e6c166;
+      box-shadow: 0 0 0 4px rgba(230, 193, 102, 0.22), 0 14px 34px rgba(0, 0, 0, 0.45);
+    }
+    .video-frame iframe, .video-frame video {
+      position: absolute; top: 50%; left: 50%;
+      width: 106%; height: 106%;
+      transform: translate(-50%, -50%);
+      border: 0; background: transparent; object-fit: cover; display: block;
+    }
+    .ev-note { font-size: 16px; color: var(--sage-soft); margin-top: 14px; line-height: 1.7; }
 
-    .family-block { padding: 14px 0; border-bottom: 1px dashed rgba(224, 184, 92, 0.55); }
-    .family-block:last-child { border-bottom: none; }
+    .family-block { background: rgba(255, 255, 255, 0.68); border: 1px solid rgba(217, 176, 79, 0.45); border-radius: 16px; padding: 14px 12px; margin-bottom: 12px; }
     .fam-heading { font-family: 'Noto Serif Devanagari', 'Cormorant Garamond', serif; font-size: 20px; font-weight: 700; color: #b85c14; margin-bottom: 4px; }
     .fam-sub { display: block; font-size: 14px; font-weight: 500; color: var(--ink-soft); }
     .fam-names { font-size: 16.5px; line-height: 1.85; color: var(--ink); text-align: center; }
@@ -235,7 +287,7 @@
     .next-sec-wrap { text-align: center; margin-top: 22px; }
     .next-sec-btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 999px; border: 1.5px solid var(--gold); background: linear-gradient(135deg, #0d4a3a, #176b54); color: var(--gold-light); font-size: 15px; font-weight: 600; text-decoration: none; }
 
-    .side-scroll-cue { position: fixed; right: 12px; top: 50%; transform: translateY(-50%); z-index: 390; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 7px; border-radius: 999px; border: 1.5px solid var(--gold); background: rgba(4, 25, 20, 0.86); color: var(--gold-light); cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.45s ease; }
+    .side-scroll-cue { position: fixed; right: 12px; top: 50%; transform: translateY(-50%); z-index: 390; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 7px; border-radius: 999px; border: 1.5px solid var(--gold); background: rgba(4, 25, 20, 0.88); color: var(--gold-light); cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.45s ease; }
     .side-scroll-cue.visible { opacity: 1; pointer-events: auto; }
     .side-scroll-cue .side-text { writing-mode: vertical-rl; font-size: 11px; font-weight: 600; }
     .side-scroll-cue .side-arrow { font-size: 16px; animation: bounceCue 1.4s ease-in-out infinite; }
@@ -255,7 +307,8 @@
   </audio>
 
   <button id="music-toggle" type="button" aria-label="Toggle music">🔇</button>
-  <button type="button" class="varsha-fab" id="varsha-btn" aria-label="Shower flowers">🌼</button>
+  <button type="button" class="varsha-fab" id="varsha-btn" aria-label="Shower flowers" title="Shower Flowers">🌼</button>
+  <button type="button" class="glitter-fab" id="glitter-btn" aria-label="Add glitter" title="Add Glitter">✨</button>
   <button type="button" class="side-scroll-cue" id="side-scroll-cue" aria-label="Scroll down">
     <span class="side-text" data-en="SCROLL" data-hi="स्क्रॉल">स्क्रॉल</span>
     <span class="side-arrow">↓</span>
@@ -269,34 +322,28 @@
   <canvas id="ambient-canvas"></canvas>
   <div id="flower-shower"></div>
 
-  <!-- ORNATE WHITE & GOLD CEREMONIAL ELEPHANTS OPENING -->
+  <!-- SOLID ROYAL ELEPHANTS OPENING -->
   <div id="opening-overlay">
     <canvas id="glitter-canvas"></canvas>
     <div class="opening-center" id="open-trigger" role="button" aria-label="Tap to open invitation">
       <div class="opening-blessing">॥ श्री गणेशाय नमः ॥ • ॥ श्री महावीराय नमः ॥</div>
       <div class="opening-names">Manan &amp; Khushi</div>
 
+      <!-- NOTE: To use your exact painted photo elephants, crop one as transparent PNG "elephant.png" and replace this SVG with two <img> tags -->
       <div class="elephant-stage">
         <svg class="ele-svg" viewBox="0 0 410 190" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="whiteEle" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#fffdf9"/>
-              <stop offset="65%" stop-color="#e8e2d8"/>
-              <stop offset="100%" stop-color="#cfc6b8"/>
+              <stop offset="0%" stop-color="#fffdf9"/><stop offset="65%" stop-color="#e8e2d8"/><stop offset="100%" stop-color="#cfc6b8"/>
             </linearGradient>
             <linearGradient id="clothBlue" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#1e4d82"/>
-              <stop offset="55%" stop-color="#133359"/>
-              <stop offset="100%" stop-color="#0d223b"/>
+              <stop offset="0%" stop-color="#1e4d82"/><stop offset="55%" stop-color="#133359"/><stop offset="100%" stop-color="#0d223b"/>
             </linearGradient>
             <linearGradient id="clothCrimson" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#8c1d2e"/>
-              <stop offset="100%" stop-color="#5c101c"/>
+              <stop offset="0%" stop-color="#8c1d2e"/><stop offset="100%" stop-color="#5c101c"/>
             </linearGradient>
             <linearGradient id="goldTrim" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#fff3c4"/>
-              <stop offset="50%" stop-color="#d4af50"/>
-              <stop offset="100%" stop-color="#9e7420"/>
+              <stop offset="0%" stop-color="#fff3c4"/><stop offset="50%" stop-color="#d4af50"/><stop offset="100%" stop-color="#9e7420"/>
             </linearGradient>
           </defs>
 
@@ -305,7 +352,6 @@
           <g class="trumpet-note tn-3"><path d="M234 46 L236 53 L243 55 L236 57 L234 64 L232 57 L225 55 L232 53 Z" fill="#f28c28"/></g>
           <text x="205" y="106" text-anchor="middle" fill="#fff0bd" font-family="Cormorant Garamond, serif" font-size="36" font-weight="700">M&amp;K</text>
 
-          <!-- LEFT WHITE & GOLD ELEPHANT -->
           <g>
             <path d="M30 116 Q18 134 22 152" fill="none" stroke="#b8aea0" stroke-width="3" stroke-linecap="round"/>
             <path d="M22 152 L19 162 L25 162 Z" fill="#5c101c"/>
@@ -322,10 +368,6 @@
             <path d="M48 92 Q76 82 104 92 L101 128 Q76 134 51 128 Z" fill="url(#clothBlue)" stroke="url(#goldTrim)" stroke-width="1.5"/>
             <circle cx="76" cy="109" r="9" fill="none" stroke="url(#goldTrim)" stroke-width="1.3"/>
             <circle cx="76" cy="109" r="3.5" fill="#f2b84b"/>
-            <circle cx="60" cy="102" r="2.2" fill="#fff0bd"/>
-            <circle cx="92" cy="102" r="2.2" fill="#fff0bd"/>
-            <circle cx="60" cy="120" r="2.2" fill="#fff0bd"/>
-            <circle cx="92" cy="120" r="2.2" fill="#fff0bd"/>
             <path d="M104 112 Q116 122 128 114" fill="none" stroke="url(#goldTrim)" stroke-width="2.4"/>
             <circle cx="118" cy="96" r="22" fill="url(#whiteEle)"/>
             <path d="M104 78 Q120 68 134 84 L126 92 Q116 82 104 88 Z" fill="url(#goldTrim)"/>
@@ -335,7 +377,6 @@
             <path class="trunk-left" d="M132 94 C150 88, 160 64, 154 44 C150 32, 138 36, 144 46 C148 52, 142 58, 138 52 C132 42, 138 26, 152 28 C168 32, 170 74, 148 102 C142 110, 134 112, 130 108 Z" fill="url(#whiteEle)" stroke="#cfc6b8" stroke-width="0.8"/>
           </g>
 
-          <!-- RIGHT WHITE & GOLD ELEPHANT (Mirrored) -->
           <g transform="translate(410, 0) scale(-1, 1)">
             <path d="M30 116 Q18 134 22 152" fill="none" stroke="#b8aea0" stroke-width="3" stroke-linecap="round"/>
             <path d="M22 152 L19 162 L25 162 Z" fill="#5c101c"/>
@@ -352,10 +393,6 @@
             <path d="M48 92 Q76 82 104 92 L101 128 Q76 134 51 128 Z" fill="url(#clothBlue)" stroke="url(#goldTrim)" stroke-width="1.5"/>
             <circle cx="76" cy="109" r="9" fill="none" stroke="url(#goldTrim)" stroke-width="1.3"/>
             <circle cx="76" cy="109" r="3.5" fill="#f2b84b"/>
-            <circle cx="60" cy="102" r="2.2" fill="#fff0bd"/>
-            <circle cx="92" cy="102" r="2.2" fill="#fff0bd"/>
-            <circle cx="60" cy="120" r="2.2" fill="#fff0bd"/>
-            <circle cx="92" cy="120" r="2.2" fill="#fff0bd"/>
             <path d="M104 112 Q116 122 128 114" fill="none" stroke="url(#goldTrim)" stroke-width="2.4"/>
             <circle cx="118" cy="96" r="22" fill="url(#whiteEle)"/>
             <path d="M104 78 Q120 68 134 84 L126 92 Q116 82 104 88 Z" fill="url(#goldTrim)"/>
@@ -450,6 +487,17 @@
            data-hi="के मंगल परिणय उत्सव की मांगलिक बेला पर आप सपरिवार पधारकर नवदम्पत्ति को अपना अमूल्य शुभाशीष प्रदान कर हमें अनुगृहित करें।">
           के मंगल परिणय उत्सव की मांगलिक बेला पर आप सपरिवार पधारकर नवदम्पत्ति को अपना अमूल्य शुभाशीष प्रदान कर हमें अनुगृहित करें।
         </p>
+
+        <div class="fun-btn-row">
+          <button type="button" class="fun-action-btn btn-blessings" onclick="pourFlowers(52)">
+            <span>🌼</span>
+            <span data-en="Shower Blessings" data-hi="पुष्प वर्षा करें">पुष्प वर्षा करें</span>
+          </button>
+          <button type="button" class="fun-action-btn btn-glitter" onclick="addGlitterBurst()">
+            <span>✨</span>
+            <span data-en="Add Glitter" data-hi="चमक बिखेरें">चमक बिखेरें</span>
+          </button>
+        </div>
 
         <div class="next-sec-wrap">
           <a href="#sec-wheel" class="next-sec-btn"><span data-en="Next: Spin for Dates" data-hi="नीचे स्क्रॉल करें">नीचे स्क्रॉल करें</span><span>↓</span></a>
@@ -641,8 +689,7 @@
   </main>
 
   <footer data-en="With love, Manan &amp; Khushi" data-hi="सप्रेम, मनन एवं खुशी">सप्रेम, मनन एवं खुशी</footer>
-
-  <script>
+    <script>
     const MEDIA_CONFIG = {
       haldi: "https://player.cloudinary.com/embed/?cloud_name=tiwhmdbf&public_id=authenticated_video_d31df7e1ea830352a54fa9c4a9c2222ede7c26f59afa6922329415aa0790cfc6&autoplay=true&muted=true&loop=true&controls=false",
       sangeet: "https://player.cloudinary.com/embed/?cloud_name=tiwhmdbf&public_id=authenticated_video_8c8f2146632082e7bb73439b89b5a803bc4836be366f1fc72fe30d66d350f29b&autoplay=true&muted=true&loop=true&controls=false",
@@ -671,7 +718,7 @@
       }
     });
 
-    function pourFlowers(count = 36) {
+    function pourFlowers(count = 38) {
       const container = document.getElementById('flower-shower');
       const palettes = [
         ['#ffd580', '#f28c28', '#a84312'],
@@ -740,7 +787,7 @@
     let aParticles = [];
     function resizeAmbient() { ambCanvas.width = window.innerWidth; ambCanvas.height = window.innerHeight; }
     resizeAmbient(); window.addEventListener('resize', resizeAmbient);
-    for (let i = 0; i < 75; i++) {
+    for (let i = 0; i < 80; i++) {
       aParticles.push({ x: Math.random()*window.innerWidth, y: Math.random()*window.innerHeight, r: Math.random()*2.2+0.8, vy: 0.35+Math.random()*0.75, vx: (Math.random()-0.5)*0.35, a: 0.3+Math.random()*0.65, phase: Math.random()*6.28, color: Math.random()>0.35?'#fff0bd':'#7ae5c4' });
     }
     function drawAmbient() {
@@ -767,8 +814,17 @@
         const angle = Math.random() * Math.PI * 2, speed = 1.6 + Math.random() * 4.8;
         aParticles.push({ x: cx, y: cy, r: 1.5+Math.random()*2.5, vx: Math.cos(angle)*speed, vy: Math.sin(angle)*speed-1.2, a: 1, phase: 0, color: Math.random()>0.35?'#fff2c4':'#f2a44b' });
       }
-      if (aParticles.length > 170) aParticles.splice(75, 42);
+      if (aParticles.length > 180) aParticles.splice(80, 42);
     }
+
+    function addGlitterBurst() {
+      [
+        [window.innerWidth * 0.25, window.innerHeight * 0.3],
+        [window.innerWidth * 0.75, window.innerHeight * 0.3],
+        [window.innerWidth * 0.5, window.innerHeight * 0.5]
+      ].forEach(([x, y]) => burstSparkles(x, y));
+    }
+    document.getElementById('glitter-btn').addEventListener('click', addGlitterBurst);
 
     const openingOverlay = document.getElementById('opening-overlay');
     let opened = false;
@@ -776,7 +832,7 @@
       if (opened) return;
       opened = true;
       bgMusic.play().then(() => { musicBtn.textContent = '🎵'; }).catch(() => {});
-      burstSparkles(window.innerWidth / 2, window.innerHeight / 2);
+      addGlitterBurst();
       pourFlowers(44);
       openingOverlay.classList.add('opened');
       document.body.classList.remove('locked');
@@ -819,29 +875,38 @@
     sideScrollCue.addEventListener('click', () => window.scrollBy({ top: Math.round(window.innerHeight*0.78), behavior: 'smooth' }));
     window.addEventListener('scroll', updateSideScrollCue, { passive: true });
 
+    /* Upgraded Glittery Spin the Wheel */
     const wheelCanvas = document.getElementById('spin-wheel-canvas');
     const wCtx = wheelCanvas.getContext('2d');
-    const segments = [
-      { label: '24–25 JAN', color: '#0d4a3a', text: '#fff0bd' },
-      { label: 'HALDI',     color: '#f28c28', text: '#fffdf7' },
-      { label: 'SANGEET',   color: '#146b54', text: '#fff0bd' },
-      { label: '24–25 JAN', color: '#e0b85c', text: '#062119' },
-      { label: 'NIKASI',    color: '#0b3d30', text: '#fff0bd' },
-      { label: 'PHERE',     color: '#d45d2a', text: '#fffdf7' }
+    const wheelSegments = [
+      { label: '24–25 JAN ✨', color: '#0d4a3a', text: '#fff0bd' },
+      { label: 'SURPRISE!',   color: '#8c1d2e', text: '#fff0bd' },
+      { label: 'ROYAL DATE',  color: '#1e4d82', text: '#fff0bd' },
+      { label: '24–25 JAN ✨', color: '#e0b85c', text: '#062119' },
+      { label: 'BLESSINGS',   color: '#146b54', text: '#fff0bd' },
+      { label: 'CELEBRATE!',  color: '#d45d2a', text: '#fffdf7' }
     ];
 
     function drawWheel() {
-      const cx = 133, cy = 133, r = 130;
-      const arc = (Math.PI * 2) / segments.length;
-      segments.forEach((seg, i) => {
+      const cx = 133, cy = 133, r = 128;
+      const arc = (Math.PI * 2) / wheelSegments.length;
+      wCtx.clearRect(0, 0, wheelCanvas.width, wheelCanvas.height);
+      wheelSegments.forEach((seg, i) => {
         const start = i * arc - Math.PI / 2;
         const end = start + arc;
         wCtx.beginPath(); wCtx.moveTo(cx, cy); wCtx.arc(cx, cy, r, start, end); wCtx.closePath();
-        wCtx.fillStyle = seg.color; wCtx.fill(); wCtx.strokeStyle = '#fff0bd'; wCtx.lineWidth = 2; wCtx.stroke();
+        wCtx.fillStyle = seg.color; wCtx.fill(); wCtx.strokeStyle = '#fff0bd'; wCtx.lineWidth = 2.5; wCtx.stroke();
         wCtx.save(); wCtx.translate(cx, cy); wCtx.rotate(start + arc / 2);
-        wCtx.textAlign = 'right'; wCtx.fillStyle = seg.text; wCtx.font = '700 13px Poppins, sans-serif';
-        wCtx.fillText(seg.label, r - 18, 5); wCtx.restore();
+        wCtx.textAlign = 'right'; wCtx.fillStyle = seg.text; wCtx.font = '700 12px Poppins, sans-serif';
+        wCtx.fillText(seg.label, r - 18, 4); wCtx.restore();
       });
+      for (let i = 0; i < 12; i++) {
+        const a = (i * Math.PI * 2) / 12;
+        wCtx.beginPath();
+        wCtx.arc(cx + Math.cos(a) * (r - 6), cy + Math.sin(a) * (r - 6), 3.2, 0, Math.PI * 2);
+        wCtx.fillStyle = i % 2 === 0 ? '#fff6d1' : '#ffb84d';
+        wCtx.fill();
+      }
     }
     drawWheel();
 
@@ -849,8 +914,7 @@
     function spinTheWheel() {
       if (wheelSpinning) return;
       wheelSpinning = true;
-      const targetDeg = 360 * 5 + 330;
-      wheelCanvas.style.transform = `rotate(${targetDeg}deg)`;
+      wheelCanvas.style.transform = `rotate(${360 * 5 + 330}deg)`;
       setTimeout(() => {
         document.getElementById('date-reveal-banner').classList.add('show');
         document.getElementById('countdown-grid').classList.add('revealed');
