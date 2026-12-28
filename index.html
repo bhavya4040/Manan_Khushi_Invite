@@ -10,34 +10,27 @@
   <link rel="preconnect" href="https://player.cloudinary.com" crossorigin>
   <link rel="dns-prefetch" href="https://player.cloudinary.com">
   <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --olive-deep: #2a3a22;
-      --olive: #415536;
-      --olive-mid: #556b46;
-      --sage: #7c916b;
-      --sage-soft: #d9e2cf;
-      --champagne: #e8dcc8;
-      --cream: #f8f3ea;
+      --olive-deep: #2b3a22;
+      --olive: #475d39;
+      --olive-mid: #5b7249;
+      --sage: #7e936d;
+      --champagne: #e9dcc6;
+      --cream: #f8f2e8;
       --ivory: #fffdf9;
       --gold: #c9a66b;
       --gold-light: #efe0bc;
       --gold-dark: #8c6d39;
+      --blush: #e6c1ba;
       --ink: #2c3826;
-      --ink-soft: #596951;
+      --ink-soft: #5c6b53;
       --shadow-soft: 0 18px 44px rgba(34, 46, 28, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
-    html, body {
-      width: 100%;
-      max-width: 100%;
-      overflow-x: hidden;
-      scroll-behavior: smooth;
-      position: relative;
-    }
+    html, body { width: 100%; max-width: 100%; overflow-x: hidden; scroll-behavior: smooth; position: relative; }
 
     a[href^="tel"], .no-link {
       color: inherit !important;
@@ -50,8 +43,8 @@
       font-family: 'Poppins', 'Noto Serif Devanagari', sans-serif;
       background:
         radial-gradient(circle at 12% 10%, rgba(201, 166, 107, 0.16), transparent 42%),
-        radial-gradient(circle at 88% 32%, rgba(124, 145, 107, 0.18), transparent 44%),
-        linear-gradient(180deg, #f4eee3 0%, #fbf7f0 45%, #efe7d8 100%);
+        radial-gradient(circle at 88% 32%, rgba(126, 147, 109, 0.18), transparent 44%),
+        linear-gradient(180deg, #f3ecdf 0%, #fbf7f0 45%, #ede4d4 100%);
       color: var(--ink);
       min-height: 100vh;
     }
@@ -61,7 +54,7 @@
     /* Floating Controls */
     #music-toggle {
       position: fixed; top: 14px; left: 14px; z-index: 420; width: 40px; height: 40px;
-      border-radius: 50%; border: 1.5px solid var(--gold); background: rgba(255, 253, 249, 0.92);
+      border-radius: 50%; border: 1.4px solid var(--gold); background: rgba(255, 253, 249, 0.92);
       color: var(--olive-deep); font-size: 17px; display: flex; align-items: center;
       justify-content: center; cursor: pointer; backdrop-filter: blur(10px);
       box-shadow: 0 6px 20px rgba(42, 58, 34, 0.18);
@@ -88,7 +81,7 @@
     .lang-toggle {
       position: fixed; top: 14px; right: 16px; z-index: 420; display: flex; gap: 2px;
       background: rgba(255, 253, 249, 0.92); backdrop-filter: blur(10px);
-      border: 1.5px solid var(--gold); border-radius: 999px; padding: 3px 5px;
+      border: 1.4px solid var(--gold); border-radius: 999px; padding: 3px 5px;
       box-shadow: 0 6px 20px rgba(42, 58, 34, 0.16);
     }
     .lang-btn {
@@ -97,7 +90,6 @@
     }
     .lang-btn.active { background: var(--olive); color: var(--ivory); }
 
-    /* Sparkles & Petals ON TOP of all cards */
     #ambient-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 360; }
     #flower-shower { position: fixed; inset: 0; pointer-events: none; z-index: 350; overflow: hidden; }
     .shower-flower { position: absolute; top: -48px; opacity: 0.95; animation: petalPour linear forwards; will-change: transform, opacity; }
@@ -108,285 +100,160 @@
     }
 
     /* ============================================================
-       OPENING: SPLIT OLIVE BOTANICAL DOORS + CREAM PLEATED CURTAINS
+       OPENING: SPLIT OLIVE DOORS + HALF-PLAQUE + BEADED CURTAINS
        ============================================================ */
     #opening-overlay {
       position: fixed; inset: 0; z-index: 300; overflow: hidden;
-      background: var(--cream);
+      background: #f6efe2; cursor: pointer;
       transition: opacity 0.85s ease, visibility 0.85s ease;
     }
     #opening-overlay.done { opacity: 0; visibility: hidden; pointer-events: none; }
 
-    /* Inner Layer: Champagne Pleated Curtains parting outward */
     .cream-curtain {
-      position: absolute; top: 0; bottom: 0; width: 51%; z-index: 2;
+      position: absolute; top: 0; bottom: 0; width: 50.5%; z-index: 2;
       background:
-        repeating-linear-gradient(90deg, rgba(160, 134, 96, 0.14) 0px, rgba(255, 253, 249, 0.45) 14px, rgba(180, 152, 112, 0.16) 28px),
-        linear-gradient(180deg, #ece0cc 0%, #f6efe2 55%, #e2d3b8 100%);
-      transition: transform 1.25s cubic-bezier(0.62, 0.04, 0.25, 1) 0.28s;
+        repeating-linear-gradient(90deg, rgba(160, 134, 96, 0.14) 0px, rgba(255, 253, 249, 0.48) 12px, rgba(175, 146, 106, 0.16) 24px),
+        linear-gradient(180deg, #ede0cb 0%, #f7f0e4 55%, #e3d3b8 100%);
+      transition: transform 1.25s cubic-bezier(0.62, 0.04, 0.25, 1) 0.35s;
     }
-    .cream-curtain-left { left: 0; border-right: 2px dashed rgba(201, 166, 107, 0.7); }
-    .cream-curtain-right { right: 0; border-left: 2px dashed rgba(201, 166, 107, 0.7); }
+    .cream-curtain-left { left: 0; border-right: 3px dotted #c9a66b; }
+    .cream-curtain-right { right: 0; border-left: 3px dotted #c9a66b; }
     #opening-overlay.opened .cream-curtain-left { transform: translateX(-104%); }
     #opening-overlay.opened .cream-curtain-right { transform: translateX(104%); }
 
-    /* Outer Layer: Split Olive Green Botanical Doors */
     .olive-door {
-      position: absolute; top: 0; bottom: 0; width: 50.5%; z-index: 4;
+      position: absolute; top: 0; bottom: 0; width: 50%; z-index: 4;
       background:
-        radial-gradient(circle at 20% 25%, rgba(255, 245, 220, 0.12), transparent 42%),
-        radial-gradient(circle at 80% 75%, rgba(42, 58, 34, 0.26), transparent 45%),
-        linear-gradient(160deg, #627850 0%, #485d3b 52%, #3a4c2f 100%);
+        radial-gradient(circle at 20% 25%, rgba(255, 245, 220, 0.14), transparent 42%),
+        radial-gradient(circle at 80% 75%, rgba(36, 50, 28, 0.28), transparent 45%),
+        linear-gradient(160deg, #647a52 0%, #4b613d 55%, #3c4f31 100%);
       transition: transform 1.05s cubic-bezier(0.65, 0, 0.25, 1);
-      box-shadow: inset 0 0 36px rgba(25, 36, 20, 0.28);
       overflow: hidden;
     }
-    .olive-door-left { left: 0; border-right: 1.5px solid rgba(201, 166, 107, 0.78); }
-    .olive-door-right { right: 0; border-left: 1.5px solid rgba(201, 166, 107, 0.78); }
+    .olive-door-left { left: 0; border-right: 1.5px solid #2b3822; }
+    .olive-door-right { right: 0; border-left: 1.5px solid #2b3822; }
     #opening-overlay.opened .olive-door-left { transform: translateX(-105%); }
     #opening-overlay.opened .olive-door-right { transform: translateX(105%); }
 
-    .door-botanical {
-      position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.42; pointer-events: none;
-    }
+    .door-botanical { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.42; pointer-events: none; }
 
-    /* Center Ornate Scalloped Cream & Gold Plaque */
-    .plaque-trigger {
-      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-      z-index: 10; cursor: pointer; user-select: none; text-align: center;
-      transition: transform 0.5s ease, opacity 0.45s ease;
+    /* Scalloped plaque physically split across left & right doors */
+    .plaque-half {
+      position: absolute; top: 50%; width: 224px; height: 224px;
+      transform: translateY(-50%); pointer-events: none; z-index: 5;
+      filter: drop-shadow(0 10px 22px rgba(22, 32, 18, 0.42));
     }
-    #opening-overlay.opened .plaque-trigger {
-      transform: translate(-50%, -50%) scale(1.16); opacity: 0; pointer-events: none;
-    }
-
-    .plaque-svg-wrap {
-      width: 232px; height: 232px;
-      animation: plaquePulse 2.4s ease-in-out infinite;
-      filter: drop-shadow(0 16px 32px rgba(22, 32, 18, 0.48));
-    }
-    @keyframes plaquePulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.035); }
-    }
+    .plaque-half-left { right: -112px; }
+    .plaque-half-right { left: -112px; }
 
     #glitter-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 6; pointer-events: none; }
     
-        /* ============================================================
-       MAIN INVITATION — SOFT GARDEN & IVORY LUXURY
-       ============================================================ */
     main { position: relative; z-index: 10; width: 100%; max-width: 500px; margin: 0 auto; padding-bottom: 84px; }
 
     .garden-hero {
-      position: relative; min-height: 92vh; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; padding: 84px 20px 58px; text-align: center;
+      position: relative; min-height: 94vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; padding: 112px 20px 148px; text-align: center;
       overflow: hidden;
-      background:
-        radial-gradient(ellipse at 50% 0%, rgba(232, 220, 200, 0.72) 0%, transparent 56%),
-        radial-gradient(ellipse at 50% 100%, rgba(124, 145, 107, 0.24) 0%, transparent 50%),
-        linear-gradient(180deg, #f3ebdc 0%, #fcf9f3 54%, #ede4d2 100%);
+      background: radial-gradient(ellipse at 50% 35%, #fcf8f0 0%, #f1e7d5 62%, #e2d4bc 100%);
       border-bottom: 1px solid rgba(201, 166, 107, 0.45);
     }
-
-    .hero-valance {
-      position: absolute; top: 0; left: 0; width: 100%; height: 110px;
-      pointer-events: none; opacity: 0.78;
-    }
+    .hero-valance { position: absolute; top: 0; left: 0; width: 100%; height: 122px; pointer-events: none; z-index: 1; }
+    .hero-garden-base { position: absolute; bottom: 0; left: 0; width: 100%; height: 150px; pointer-events: none; z-index: 1; }
 
     .hero-inner { position: relative; z-index: 2; width: 100%; }
+    .tiny-heart { font-size: 13px; color: var(--olive-deep); margin-bottom: 6px; }
     .inv-item { display: inline-block; white-space: nowrap; margin: 2px 6px; }
-    .invocation-row {
-      font-family: 'Noto Serif Devanagari', serif; font-size: 13px; line-height: 1.8;
-      color: var(--olive-mid); display: flex; flex-wrap: wrap; justify-content: center;
-      gap: 2px 6px; margin-bottom: 12px;
-    }
+    .invocation-row { font-family: 'Noto Serif Devanagari', serif; font-size: 12.5px; line-height: 1.75; color: var(--olive-mid); display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 6px; margin-bottom: 10px; }
+    .hero-eyebrow { font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif; font-size: 18px; font-style: italic; font-weight: 600; color: var(--gold-dark); margin-bottom: 6px; }
 
-    .hero-eyebrow {
-      font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif;
-      font-size: 17px; font-style: italic; font-weight: 600;
-      color: var(--gold-dark); margin-bottom: 10px;
-    }
+    .hero-couple-name { font-family: 'Great Vibes', cursive; font-size: clamp(50px, 14vw, 72px); line-height: 1.12; color: var(--olive-deep); padding: 2px 16px; }
+    .hero-parents { font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif; font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); max-width: 320px; margin: 0 auto 6px; }
+    .hero-amp { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-style: italic; color: var(--gold-dark); margin: 4px 0; }
 
-    .hero-title {
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(50px, 14vw, 76px);
-      line-height: 1.18;
-      color: var(--olive-deep);
-      padding: 4px 20px;
-      overflow: visible;
-    }
-    .hero-amp {
-      display: block; font-family: 'Cormorant Garamond', serif; font-size: 28px;
-      font-style: italic; color: var(--gold-dark); margin: -6px 0;
-    }
-
-    .gold-rule {
-      width: 116px; height: 1.2px; margin: 18px auto;
-      background: linear-gradient(90deg, transparent, var(--gold), var(--olive-mid), var(--gold), transparent);
-    }
-
-    .hero-sub {
-      font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif;
-      font-size: 19.5px; line-height: 1.72; color: var(--ink-soft);
-      max-width: 380px; margin: 0 auto 22px; text-align: center;
-    }
-
-    .scroll-cue {
-      display: inline-flex; flex-direction: column; align-items: center; gap: 5px;
-      margin-top: 20px; color: var(--olive); font-size: 15px; font-weight: 600;
-      text-decoration: none; animation: bounceCue 1.8s ease-in-out infinite;
-    }
+    .gold-rule { width: 112px; height: 1.2px; margin: 16px auto; background: linear-gradient(90deg, transparent, var(--gold), var(--olive-mid), var(--gold), transparent); }
+    .scroll-cue { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 16px; color: var(--olive); font-size: 14.5px; font-weight: 600; text-decoration: none; animation: bounceCue 1.8s ease-in-out infinite; }
     @keyframes bounceCue { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
 
-    .section-wrap { padding: 26px 14px; scroll-margin-top: 64px; }
-
+    .section-wrap { padding: 24px 14px; scroll-margin-top: 64px; }
     .ivory-card {
-      background: var(--ivory);
-      border-radius: 22px;
-      padding: 32px 26px 28px 18px;
+      background: var(--ivory); border-radius: 22px; padding: 30px 24px 28px 18px;
       border: 1.2px solid rgba(201, 166, 107, 0.55);
       box-shadow: var(--shadow-soft), inset 0 0 0 5px rgba(124, 145, 107, 0.08);
       text-align: center; position: relative; overflow: hidden;
     }
-
     .olive-card {
       background: linear-gradient(160deg, #4b613f 0%, #2f3f27 100%);
-      color: var(--ivory);
-      border-radius: 22px;
-      padding: 28px 16px;
-      border: 1.5px solid var(--gold);
-      box-shadow: 0 20px 44px rgba(42, 58, 34, 0.25);
+      color: var(--ivory); border-radius: 22px; padding: 28px 16px;
+      border: 1.5px solid var(--gold); box-shadow: 0 20px 44px rgba(42, 58, 34, 0.25);
       text-align: center; margin-bottom: 22px;
     }
 
-    .sec-eyebrow { font-size: 12.5px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 8px; }
+    .sec-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 6px; }
     body.lang-hi .sec-eyebrow { letter-spacing: 0; font-size: 13.5px; text-transform: none; }
     .olive-card .sec-eyebrow { color: var(--gold-light); }
+    .sec-title { font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif; font-size: clamp(27px, 7vw, 33px); font-style: italic; font-weight: 700; color: var(--olive-deep); margin-bottom: 10px; line-height: 1.25; }
+    .olive-card .sec-title { color: var(--ivory); font-style: normal; }
 
-    .sec-title {
-      font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif;
-      font-size: clamp(27px, 7vw, 33px); font-weight: 700; color: var(--olive-deep);
-      margin-bottom: 10px; line-height: 1.25;
-    }
-    .olive-card .sec-title { color: var(--ivory); }
-
-    .mantra-box {
-      font-family: 'Noto Serif Devanagari', serif; font-size: 14.5px; line-height: 1.82;
-      color: var(--ink); background: rgba(124, 145, 107, 0.1);
-      border: 1px solid rgba(201, 166, 107, 0.45); border-radius: 14px; padding: 14px 12px; margin-top: 10px;
-    }
+    .letter-text { font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif; font-size: 19px; line-height: 1.78; color: var(--ink); max-width: 360px; margin: 12px auto 0; }
+    .mantra-box { font-family: 'Noto Serif Devanagari', serif; font-size: 14.5px; line-height: 1.82; color: var(--ink); background: rgba(124, 145, 107, 0.1); border: 1px solid rgba(201, 166, 107, 0.45); border-radius: 14px; padding: 14px 12px; margin-top: 10px; }
     .mantra-inv-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 6px; margin-bottom: 8px; }
 
-    .couple-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 20px; }
-    .person-box {
-      padding: 18px 12px; border-radius: 16px; background: #fcf9f3;
-      border: 1px solid rgba(201, 166, 107, 0.55); border-left: 4px solid var(--olive);
-    }
-    .person-name { font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif; font-size: 27px; font-weight: 700; color: var(--olive-deep); margin-bottom: 6px; }
-    .person-lineage { font-size: 15px; line-height: 1.8; color: var(--ink); text-align: center; overflow-wrap: break-word; }
-
     .fun-btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
-    .fun-action-btn {
-      display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px;
-      border-radius: 999px; border: 1.2px solid var(--gold);
-      font-size: 13.5px; font-weight: 600; cursor: pointer; transition: transform 0.18s ease;
-    }
+    .fun-action-btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border-radius: 999px; border: 1.2px solid var(--gold); font-size: 13.5px; font-weight: 600; cursor: pointer; transition: transform 0.18s ease; }
     .fun-action-btn:active { transform: scale(0.94); }
     .btn-blessings { background: var(--olive); color: var(--ivory); }
     .btn-glitter { background: #fff8eb; color: var(--gold-dark); }
 
-    /* Heart-Shaped Glittery Olive Scratch-to-Reveal Card */
-    .heart-scratch-wrap {
-      position: relative; width: 256px; height: 236px; margin: 16px auto 14px;
-      filter: drop-shadow(0 12px 24px rgba(42, 58, 34, 0.22));
-    }
+    /* Heart-Shaped Glittery Olive Scratch Card */
+    .heart-scratch-wrap { position: relative; width: 256px; height: 236px; margin: 14px auto 12px; filter: drop-shadow(0 12px 24px rgba(42, 58, 34, 0.22)); }
     .heart-under {
-      position: absolute; inset: 0; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; padding: 24px 26px 38px;
-      background: #fcf8ef;
+      position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 24px 26px 38px; background: #fcf8ef; text-align: center;
       clip-path: path('M128,224 C128,224 14,152 14,76 C14,34 48,10 86,10 C106,10 120,21 128,34 C136,21 150,10 170,10 C208,10 242,34 242,76 C242,152 128,224 128,224 Z');
-      text-align: center;
     }
     .heart-date-kicker { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 4px; }
     .heart-date-main { font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif; font-size: 27px; font-weight: 700; color: var(--olive-deep); line-height: 1.2; }
     .heart-date-venue { font-size: 13px; color: var(--ink-soft); margin-top: 6px; line-height: 1.45; }
-
     #scratch-canvas {
-      position: absolute; inset: 0; width: 256px; height: 236px;
+      position: absolute; inset: 0; width: 256px; height: 236px; cursor: pointer; touch-action: none; transition: opacity 0.6s ease;
       clip-path: path('M128,224 C128,224 14,152 14,76 C14,34 48,10 86,10 C106,10 120,21 128,34 C136,21 150,10 170,10 C208,10 242,34 242,76 C242,152 128,224 128,224 Z');
-      cursor: pointer; touch-action: none;
-      transition: opacity 0.6s ease;
     }
     #scratch-canvas.cleared { opacity: 0; pointer-events: none; }
-
     .scratch-hint { font-size: 13px; color: var(--ink-soft); margin-bottom: 12px; }
+    .save-pill-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 26px; border-radius: 999px; border: 1.2px solid var(--gold); background: var(--olive); color: var(--ivory); font-size: 13.5px; font-weight: 600; letter-spacing: 1px; cursor: pointer; box-shadow: 0 8px 20px rgba(42, 58, 34, 0.24); }
 
-    .save-pill-btn {
-      display: inline-flex; align-items: center; gap: 8px; padding: 12px 26px;
-      border-radius: 999px; border: 1.2px solid var(--gold);
-      background: var(--olive); color: var(--ivory);
-      font-size: 13.5px; font-weight: 600; letter-spacing: 1px; cursor: pointer;
-      box-shadow: 0 8px 20px rgba(42, 58, 34, 0.24);
-    }
-
-    /* Countdown to Forever */
-    .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 18px; }
-    .cd-box {
-      background: #fffdf9; border: 1.2px solid rgba(201, 166, 107, 0.55);
-      border-radius: 12px; padding: 10px 4px; box-shadow: 0 6px 14px rgba(42, 58, 34, 0.08);
-    }
+    /* Counting Down to Forever */
+    .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
+    .cd-box { background: #fffdf9; border: 1.2px solid rgba(201, 166, 107, 0.55); border-radius: 12px; padding: 10px 4px; box-shadow: 0 6px 14px rgba(42, 58, 34, 0.08); }
     .cd-num { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 700; color: var(--olive-deep); line-height: 1; }
     .cd-lbl { font-size: 10.5px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-soft); margin-top: 4px; }
     body.lang-hi .cd-lbl { letter-spacing: 0; font-size: 11.5px; text-transform: none; }
 
     /* Program Timeline */
-    .day-badge {
-      display: inline-block; margin: 10px auto 16px; padding: 8px 22px;
-      border-radius: 999px; background: var(--olive); color: var(--gold-light);
-      font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif;
-      font-size: 20px; font-weight: 700; border: 1px solid var(--gold);
-    }
+    .day-badge { display: inline-block; margin: 10px auto 16px; padding: 8px 22px; border-radius: 999px; background: var(--olive); color: var(--gold-light); font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif; font-size: 20px; font-weight: 700; border: 1px solid var(--gold); }
     .prog-timeline { position: relative; max-width: 370px; margin: 0 auto 14px; padding: 4px 0; }
-    .prog-timeline::before {
-      content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px;
-      transform: translateX(-50%);
-      background: linear-gradient(180deg, transparent, var(--gold) 10%, var(--sage) 50%, var(--gold) 90%, transparent);
-    }
-    .prog-item {
-      position: relative; z-index: 2; margin: 0 auto 14px; padding: 15px 14px;
-      border-radius: 16px; background: #fcf9f3; border: 1px solid rgba(201, 166, 107, 0.55);
-      box-shadow: 0 6px 18px rgba(42, 58, 34, 0.08);
-    }
+    .prog-timeline::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; transform: translateX(-50%); background: linear-gradient(180deg, transparent, var(--gold) 10%, var(--sage) 50%, var(--gold) 90%, transparent); }
+    .prog-item { position: relative; z-index: 2; margin: 0 auto 14px; padding: 15px 14px; border-radius: 16px; background: #fcf9f3; border: 1px solid rgba(201, 166, 107, 0.55); box-shadow: 0 6px 18px rgba(42, 58, 34, 0.08); }
     .prog-time { display: inline-block; font-size: 13px; font-weight: 600; color: var(--gold-dark); background: rgba(201, 166, 107, 0.16); padding: 3px 12px; border-radius: 999px; margin-bottom: 5px; }
     .prog-name { font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif; font-size: 23px; font-weight: 700; color: var(--olive-deep); line-height: 1.3; }
     .prog-sub { display: block; font-size: 14.5px; font-weight: 500; color: var(--ink-soft); }
 
-    /* Clean Gold-Framed Videos */
+    /* Videos */
     .ev-title { font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif; font-size: 29px; font-weight: 700; color: var(--gold-light); line-height: 1.25; }
-    .ev-meta { font-size: 15px; color: var(--sage-soft); margin: 4px 0 14px; }
-    .video-frame {
-      position: relative; width: 100%; max-width: 330px; aspect-ratio: 9 / 16;
-      margin: 0 auto; border-radius: 18px; overflow: hidden;
-      background: #2f3f27; border: 2px solid var(--gold);
-      box-shadow: 0 0 0 4px rgba(201, 166, 107, 0.2), 0 12px 28px rgba(0, 0, 0, 0.35);
-    }
-    .video-frame iframe, .video-frame video {
-      position: absolute; top: 50%; left: 50%; width: 108%; height: 108%;
-      transform: translate(-50%, -50%); border: 0; object-fit: cover; display: block;
-    }
-    .ev-note { font-size: 15px; color: var(--sage-soft); margin-top: 12px; line-height: 1.65; }
+    .ev-meta { font-size: 15px; color: #d9e2cf; margin: 4px 0 14px; }
+    .video-frame { position: relative; width: 100%; max-width: 330px; aspect-ratio: 9 / 16; margin: 0 auto; border-radius: 18px; overflow: hidden; background: #2f3f27; border: 2px solid var(--gold); box-shadow: 0 0 0 4px rgba(201, 166, 107, 0.2), 0 12px 28px rgba(0, 0, 0, 0.35); }
+    .video-frame iframe { position: absolute; top: 50%; left: 50%; width: 108%; height: 108%; transform: translate(-50%, -50%); border: 0; object-fit: cover; display: block; }
+    .ev-note { font-size: 15px; color: #d9e2cf; margin-top: 12px; line-height: 1.65; }
 
     /* Family Blocks (One Couple Per Line) */
-    .family-block {
-      background: #fcf9f3; border: 1px solid rgba(201, 166, 107, 0.45);
-      border-radius: 16px; padding: 14px 12px; margin-bottom: 12px;
-    }
+    .family-block { background: #fcf9f3; border: 1px solid rgba(201, 166, 107, 0.45); border-radius: 16px; padding: 14px 12px; margin-bottom: 12px; }
     .fam-heading { font-family: 'Noto Serif Devanagari', 'Cormorant Garamond', serif; font-size: 18.5px; font-weight: 700; color: var(--olive-deep); margin-bottom: 4px; }
     .fam-sub { display: block; font-size: 13px; font-weight: 500; color: var(--gold-dark); }
     .fam-names { font-size: 15px; line-height: 1.9; color: var(--ink); text-align: center; overflow-wrap: break-word; }
 
+    /* Venue & Contacts */
     .venue-title { font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif; font-size: 30px; color: var(--gold-light); margin: 6px 0 8px; }
-    .venue-addr { font-size: 15.5px; color: var(--sage-soft); line-height: 1.7; margin-bottom: 18px; }
+    .venue-addr { font-size: 15.5px; color: #d9e2cf; line-height: 1.7; margin-bottom: 18px; }
     .phone-line { font-size: 15px; color: var(--gold-light); line-height: 2; user-select: text; }
     .gold-btn { display: inline-block; background: linear-gradient(135deg, #f3e4c2, #c9a66b); color: var(--olive-deep); text-decoration: none; font-weight: 700; font-size: 14px; padding: 12px 26px; border-radius: 999px; }
 
@@ -407,7 +274,7 @@
 </head>
 <body class="locked lang-hi">
 
-  <!-- YOUR SONG: Tenu Leke — starts from 40th second -->
+  <!-- SONG: Tenu Leke — starts from 40th second -->
   <audio id="bg-music" loop preload="auto" playsinline>
     <source src="https://res.cloudinary.com/tiwhmdbf/video/upload/v1798475918/Sonu_Nigam_Mahalakshmi_Iyer_-_Tenu_Leke__mp3.pm.m4a#t=40" type="audio/mp4">
   </audio>
@@ -428,71 +295,59 @@
   <canvas id="ambient-canvas"></canvas>
   <div id="flower-shower"></div>
 
-  <!-- SPLIT OLIVE BOTANICAL DOORS + CREAM CURTAIN + ORNATE PLAQUE OPENING -->
-  <div id="opening-overlay">
+  <!-- EXACT DITTO OPENING: SPLIT OLIVE DOORS + HALF PLAQUE + BEADED CURTAINS -->
+  <div id="opening-overlay" onclick="openInvite()">
     <div class="cream-curtain cream-curtain-left"></div>
     <div class="cream-curtain cream-curtain-right"></div>
 
+    <!-- Left Olive Door + Left Half of Scalloped Plaque -->
     <div class="olive-door olive-door-left">
       <svg class="door-botanical" viewBox="0 0 220 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-        <path d="M-10 80 C40 120, 70 180, 30 250 C65 210, 95 160, 110 100" fill="none" stroke="#efe0bc" stroke-width="1.4"/>
+        <path d="M-10 80 C40 120, 70 180, 30 250" fill="none" stroke="#efe0bc" stroke-width="1.5"/>
         <path d="M40 140 C65 130, 88 142, 76 164 C62 158, 48 152, 40 140 Z" fill="#efe0bc" opacity="0.45"/>
-        <path d="M10 420 C55 460, 85 520, 48 590 C80 545, 110 495, 128 430" fill="none" stroke="#efe0bc" stroke-width="1.4"/>
-        <path d="M52 500 C82 486, 108 502, 94 526 C78 520, 62 514, 52 500 Z" fill="#efe0bc" opacity="0.42"/>
+        <path d="M10 430 C55 470, 85 530, 48 600" fill="none" stroke="#efe0bc" stroke-width="1.5"/>
+        <path d="M52 510 C82 496, 108 512, 94 536 C78 530, 62 524, 52 510 Z" fill="#efe0bc" opacity="0.42"/>
+      </svg>
+      <svg class="plaque-half plaque-half-left" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+        <path d="M120 14 L144 34 L178 32 L188 64 L218 82 L208 120 L218 158 L188 176 L178 208 L144 206 L120 226 L96 206 L62 208 L52 176 L22 158 L32 120 L22 82 L52 64 L62 32 L96 34 Z"
+              fill="#f3e8d4" stroke="#b8924d" stroke-width="3"/>
+        <path d="M120 28 L139 43 L167 42 L176 68 L201 84 L193 120 L201 156 L176 172 L167 198 L139 197 L120 212 L101 197 L73 198 L64 172 L39 156 L47 120 L39 84 L64 68 L73 42 L101 43 Z"
+              fill="none" stroke="#b8924d" stroke-width="1" opacity="0.7"/>
+        <text x="120" y="106" text-anchor="middle" fill="#3a4c2f" font-family="Cinzel, serif" font-size="28" font-weight="700" letter-spacing="3">M &amp; K</text>
+        <text x="120" y="136" text-anchor="middle" fill="#6d5630" font-family="Cinzel, serif" font-size="13" font-weight="600" letter-spacing="2.2">TAP TO OPEN</text>
+        <text x="120" y="162" text-anchor="middle" fill="#4f6641" font-family="Noto Serif Devanagari, serif" font-size="12" font-weight="600">खोलने के लिए टैप करें</text>
       </svg>
     </div>
 
+    <!-- Right Olive Door + Right Half of Scalloped Plaque -->
     <div class="olive-door olive-door-right">
       <svg class="door-botanical" viewBox="0 0 220 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
         <g transform="translate(220,0) scale(-1,1)">
-          <path d="M-10 80 C40 120, 70 180, 30 250 C65 210, 95 160, 110 100" fill="none" stroke="#efe0bc" stroke-width="1.4"/>
+          <path d="M-10 80 C40 120, 70 180, 30 250" fill="none" stroke="#efe0bc" stroke-width="1.5"/>
           <path d="M40 140 C65 130, 88 142, 76 164 C62 158, 48 152, 40 140 Z" fill="#efe0bc" opacity="0.45"/>
-          <path d="M10 420 C55 460, 85 520, 48 590 C80 545, 110 495, 128 430" fill="none" stroke="#efe0bc" stroke-width="1.4"/>
-          <path d="M52 500 C82 486, 108 502, 94 526 C78 520, 62 514, 52 500 Z" fill="#efe0bc" opacity="0.42"/>
+          <path d="M10 430 C55 470, 85 530, 48 600" fill="none" stroke="#efe0bc" stroke-width="1.5"/>
+          <path d="M52 510 C82 496, 108 512, 94 536 C78 530, 62 524, 52 510 Z" fill="#efe0bc" opacity="0.42"/>
         </g>
+      </svg>
+      <svg class="plaque-half plaque-half-right" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+        <path d="M120 14 L144 34 L178 32 L188 64 L218 82 L208 120 L218 158 L188 176 L178 208 L144 206 L120 226 L96 206 L62 208 L52 176 L22 158 L32 120 L22 82 L52 64 L62 32 L96 34 Z"
+              fill="#f3e8d4" stroke="#b8924d" stroke-width="3"/>
+        <path d="M120 28 L139 43 L167 42 L176 68 L201 84 L193 120 L201 156 L176 172 L167 198 L139 197 L120 212 L101 197 L73 198 L64 172 L39 156 L47 120 L39 84 L64 68 L73 42 L101 43 Z"
+              fill="none" stroke="#b8924d" stroke-width="1" opacity="0.7"/>
+        <text x="120" y="106" text-anchor="middle" fill="#3a4c2f" font-family="Cinzel, serif" font-size="28" font-weight="700" letter-spacing="3">M &amp; K</text>
+        <text x="120" y="136" text-anchor="middle" fill="#6d5630" font-family="Cinzel, serif" font-size="13" font-weight="600" letter-spacing="2.2">TAP TO OPEN</text>
+        <text x="120" y="162" text-anchor="middle" fill="#4f6641" font-family="Noto Serif Devanagari, serif" font-size="12" font-weight="600">खोलने के लिए टैप करें</text>
       </svg>
     </div>
 
     <canvas id="glitter-canvas"></canvas>
-
-    <div class="plaque-trigger" id="open-trigger" role="button" aria-label="Tap to open invitation">
-      <div class="plaque-svg-wrap">
-        <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="plaqueBg" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#fffdf8"/>
-              <stop offset="55%" stop-color="#f2e6d0"/>
-              <stop offset="100%" stop-color="#dfcba8"/>
-            </linearGradient>
-            <linearGradient id="plaqueGold" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#e9d29c"/>
-              <stop offset="50%" stop-color="#b8924d"/>
-              <stop offset="100%" stop-color="#8b6b33"/>
-            </linearGradient>
-          </defs>
-
-          <path d="M120 14 L144 34 L178 32 L188 64 L218 82 L208 120 L218 158 L188 176 L178 208 L144 206 L120 226 L96 206 L62 208 L52 176 L22 158 L32 120 L22 82 L52 64 L62 32 L96 34 Z"
-                fill="url(#plaqueBg)" stroke="url(#plaqueGold)" stroke-width="3.2"/>
-          <path d="M120 26 L140 42 L169 41 L178 68 L204 84 L196 120 L204 156 L178 172 L169 199 L140 198 L120 214 L100 198 L71 199 L62 172 L36 156 L44 120 L36 84 L62 68 L71 41 L100 42 Z"
-                fill="none" stroke="url(#plaqueGold)" stroke-width="1.2" opacity="0.75"/>
-
-          <circle cx="120" cy="54" r="3.5" fill="url(#plaqueGold)"/>
-          <path d="M98 56 Q120 44 142 56" fill="none" stroke="url(#plaqueGold)" stroke-width="1.2"/>
-
-          <text x="120" y="106" text-anchor="middle" fill="#3a4c2f" font-family="Cinzel, serif" font-size="30" font-weight="700" letter-spacing="3">M &amp; K</text>
-          <text x="120" y="136" text-anchor="middle" fill="#6d5630" font-family="Cinzel, serif" font-size="13" font-weight="600" letter-spacing="2.4">TAP TO OPEN</text>
-
-          <line x1="86" y1="150" x2="154" y2="150" stroke="url(#plaqueGold)" stroke-width="1"/>
-          <text x="120" y="170" text-anchor="middle" fill="#4f6641" font-family="Noto Serif Devanagari, serif" font-size="13" font-weight="600">खोलने के लिए टैप करें</text>
-        </svg>
-      </div>
-    </div>
   </div>
     <main>
     <section class="garden-hero" id="sec-hero">
-      <svg class="hero-valance" viewBox="0 0 500 110" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M0,0 L500,0 L500,32 Q375,108 250,48 Q125,108 0,32 Z" fill="#e5d7be" opacity="0.55"/>
-        <path d="M0,0 L500,0 L500,24 Q375,92 250,36 Q125,92 0,24 Z" fill="none" stroke="#c9a66b" stroke-width="1.2"/>
+      <!-- Draped Cream Top Valance -->
+      <svg class="hero-valance" viewBox="0 0 500 122" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,0 L500,0 L500,42 Q375,118 250,52 Q125,118 0,42 Z" fill="#e6d8c0" opacity="0.7"/>
+        <path d="M0,0 L500,0 L500,32 Q375,100 250,40 Q125,100 0,32 Z" fill="none" stroke="#c9a66b" stroke-width="1.3"/>
       </svg>
 
       <div class="hero-inner">
@@ -501,29 +356,50 @@
           <span class="inv-item">॥ जय गुरू उमेश ॥</span>
           <span class="inv-item">॥ श्री गणेशाय नमः ॥</span>
         </div>
+        <div class="tiny-heart">♥</div>
         <div class="hero-eyebrow" data-en="We're getting married" data-hi="मंगल परिणय">मंगल परिणय</div>
-        <h1 class="hero-title">Manan <span class="hero-amp">&amp;</span> Khushi</h1>
-        <div class="gold-rule"></div>
-        <p class="hero-sub"
-           data-en="Whenever moments of joy arrive in life,<br>your presence is dearly remembered.<br>One such auspicious occasion has arrived<br>in the Khemsara family."
-           data-hi="जीवन में जब भी खुशियों के पल आते हैं,<br>आपका सानिध्य याद आता है।<br>ऐसा ही एक अवसर खेमसरा परिवार में आया है—<br>प्रसंग है... हमारे लाड़ले मनन के मंगल परिणय का।">
-          जीवन में जब भी खुशियों के पल आते हैं,<br>
-          आपका सानिध्य याद आता है।<br>
-          ऐसा ही एक अवसर खेमसरा परिवार में आया है—<br>
-          प्रसंग है... हमारे लाड़ले मनन के मंगल परिणय का।
-        </p>
+
+        <div class="hero-couple-name" data-en="Manan" data-hi="मनन">मनन</div>
+        <div class="hero-parents"
+             data-en="Son of Smt. Sapna Ben &amp; Pankajkumarji Khemsara<br>Grandson of Smt. Manorama Ben &amp; Late Shri Hasmukhlalji"
+             data-hi="सुपुत्र: श्रीमती सपना बेन – पंकजकुमारजी खेमसरा<br>सुपौत्र: श्रीमती मनोरमा बेन – स्व. श्री हसमुखलालजी">
+          सुपुत्र: श्रीमती सपना बेन – पंकजकुमारजी खेमसरा<br>
+          सुपौत्र: श्रीमती मनोरमा बेन – स्व. श्री हसमुखलालजी
+        </div>
+
+        <div class="hero-amp">&amp;</div>
+
+        <div class="hero-couple-name" data-en="Khushi" data-hi="खुशी">खुशी</div>
+        <div class="hero-parents"
+             data-en="Daughter of Smt. Manisha Ben &amp; Shri Prafullkumarji Chhajed<br>Granddaughter of Late Smt. Sohan Ben &amp; Late Shri Sagarmalji"
+             data-hi="सुपुत्री: श्रीमती मनीषा बेन – श्री प्रफुल्लकुमारजी छाजेड़<br>सुपौत्री: स्व. श्रीमती सोहन बेन – स्व. श्री सागरमलजी">
+          सुपुत्री: श्रीमती मनीषा बेन – श्री प्रफुल्लकुमारजी छाजेड़<br>
+          सुपौत्री: स्व. श्रीमती सोहन बेन – स्व. श्री सागरमलजी
+        </div>
+
         <a href="#invite-letter" class="scroll-cue">
           <span data-en="Scroll Down" data-hi="नीचे स्क्रॉल करें">नीचे स्क्रॉल करें</span>
           <span>↓</span>
         </a>
       </div>
+
+      <!-- Garden Courtyard Base: Stone Fountain, Cypress Trees & Blush Roses -->
+      <svg class="hero-garden-base" viewBox="0 0 500 150" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="38" cy="116" rx="18" ry="44" fill="#607550" opacity="0.58"/>
+        <ellipse cx="462" cy="116" rx="18" ry="44" fill="#607550" opacity="0.58"/>
+        <ellipse cx="250" cy="130" rx="76" ry="16" fill="#d9cbb6" stroke="#b8a286" stroke-width="1.5"/>
+        <ellipse cx="250" cy="126" rx="58" ry="10" fill="#a8c0c4" opacity="0.72"/>
+        <rect x="242" y="98" width="16" height="30" rx="4" fill="#d1c2ac"/>
+        <ellipse cx="250" cy="98" rx="22" ry="6" fill="#dfd2be" stroke="#b8a286" stroke-width="1"/>
+        <circle cx="94" cy="130" r="12" fill="#e8c3bc" opacity="0.88"/>
+        <circle cx="114" cy="136" r="9" fill="#d8a8a0" opacity="0.88"/>
+        <circle cx="386" cy="136" r="9" fill="#d8a8a0" opacity="0.88"/>
+        <circle cx="406" cy="130" r="12" fill="#e8c3bc" opacity="0.88"/>
+      </svg>
     </section>
 
     <section class="section-wrap" id="invite-letter">
       <div class="ivory-card reveal">
-        <div class="sec-eyebrow" data-en="Dear Family &amp; Friends" data-hi="स्नेही स्वजन">स्नेही स्वजन</div>
-        <h2 class="sec-title" data-en="Khemsara Family" data-hi="खेमसरा परिवार">खेमसरा परिवार</h2>
-
         <div class="mantra-box">
           <div class="mantra-inv-row">
             <span class="inv-item">॥ श्री महावीराय नमः ॥</span>
@@ -536,33 +412,11 @@
           </div>
         </div>
 
-        <div class="couple-grid">
-          <div class="person-box">
-            <div class="person-name" data-en="Ayushman Manan" data-hi="आयुष्मान मनन">आयुष्मान मनन</div>
-            <div class="person-lineage"
-                 data-en="<strong>Grandson of :</strong><br>Smt. Manorama Ben – Late Shri Hasmukhlalji Khemsara<br><strong>Son of :</strong><br>Smt. Sapna Ben – Pankajkumarji Khemsara<br>Limdi (Guj.)"
-                 data-hi="<strong>सुपौत्र :</strong><br>श्रीमती मनोरमा बेन – स्व. श्री हसमुखलालजी खेमसरा<br><strong>सुपुत्र :</strong><br>श्रीमती सपना बेन – पंकजकुमारजी खेमसरा<br>लिमड़ी (गुज.)">
-              <strong>सुपौत्र :</strong><br>
-              श्रीमती मनोरमा बेन – स्व. श्री हसमुखलालजी खेमसरा<br>
-              <strong>सुपुत्र :</strong><br>
-              श्रीमती सपना बेन – पंकजकुमारजी खेमसरा<br>
-              लिमड़ी (गुज.)
-            </div>
-          </div>
-
-          <div class="person-box">
-            <div class="person-name" data-en="Ayushmati Khushi" data-hi="आयुष्मति खुशी">आयुष्मति खुशी</div>
-            <div class="person-lineage"
-                 data-en="<strong>Granddaughter of :</strong><br>Late Smt. Sohan Ben – Late Shri Sagarmalji Chhajed<br><strong>Daughter of :</strong><br>Smt. Manisha Ben – Shri Prafullkumarji Chhajed<br>Limdi (Guj.)"
-                 data-hi="<strong>सुपौत्री :</strong><br>स्व. श्रीमती सोहन बेन – स्व. श्री सागरमलजी छाजेड़<br><strong>सुपुत्री :</strong><br>श्रीमती मनीषा बेन – श्री प्रफुल्लकुमारजी छाजेड़<br>लिमड़ी (गुज.)">
-              <strong>सुपौत्री :</strong><br>
-              स्व. श्रीमती सोहन बेन – स्व. श्री सागरमलजी छाजेड़<br>
-              <strong>सुपुत्री :</strong><br>
-              श्रीमती मनीषा बेन – श्री प्रफुल्लकुमारजी छाजेड़<br>
-              लिमड़ी (गुज.)
-            </div>
-          </div>
-        </div>
+        <p class="letter-text"
+           data-en="We are honored to welcome you to the wedding ceremony of Manan &amp; Khushi. As they begin their journey together in love and grace, we thank you for being part of this blessed occasion."
+           data-hi="जीवन में जब भी खुशियों के पल आते हैं, आपका सानिध्य याद आता है। ऐसा ही एक अवसर खेमसरा परिवार में आया है— हमारे लाड़ले मनन एवं खुशी के मंगल परिणय उत्सव पर आप सपरिवार पधारकर नवदम्पत्ति को अपना अमूल्य शुभाशीष प्रदान करें।">
+          जीवन में जब भी खुशियों के पल आते हैं, आपका सानिध्य याद आता है। ऐसा ही एक अवसर खेमसरा परिवार में आया है— हमारे लाड़ले मनन एवं खुशी के मंगल परिणय उत्सव पर आप सपरिवार पधारकर नवदम्पत्ति को अपना अमूल्य शुभाशीष प्रदान करें।
+        </p>
 
         <div class="fun-btn-row">
           <button type="button" class="fun-action-btn btn-blessings" onclick="pourFlowers(44)">
@@ -593,11 +447,14 @@
           <canvas id="scratch-canvas" width="256" height="236"></canvas>
         </div>
 
-        <div class="scratch-hint" id="scratch-hint" data-en="Swipe your finger over the heart ✨" data-hi="दिल पर उंगली घुमाकर स्क्रैच करें ✨">दिल पर उंगली घुमाकर स्क्रैच करें ✨</div>
+        <div class="scratch-hint" data-en="Swipe your finger over the heart ✨" data-hi="दिल पर उंगली घुमाकर स्क्रैच करें ✨">दिल पर उंगली घुमाकर स्क्रैच करें ✨</div>
 
         <button type="button" class="save-pill-btn" id="ics-download-btn">
           <span>📅</span><span data-en="SAVE THE DATE" data-hi="कैलेंडर में सेव करें">कैलेंडर में सेव करें</span>
         </button>
+
+        <div class="gold-rule"></div>
+        <div class="sec-title" style="font-size: 26px;" data-en="Counting Down to Forever" data-hi="शुभ घड़ी की प्रतीक्षा">शुभ घड़ी की प्रतीक्षा</div>
 
         <div class="countdown-grid">
           <div class="cd-box"><div class="cd-num" id="cd-days">--</div><div class="cd-lbl" data-en="Days" data-hi="दिन">दिन</div></div>
@@ -611,8 +468,7 @@
         </div>
       </div>
     </section>
-
-    <section class="section-wrap" id="sec-itinerary">
+        <section class="section-wrap" id="sec-itinerary">
       <div class="ivory-card reveal">
         <div class="sec-eyebrow" data-en="Program Timeline" data-hi="संस्कार बेलाएं...">संस्कार बेलाएं...</div>
 
@@ -784,7 +640,7 @@
       box.innerHTML = `<iframe src="${url}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="${containerId}"></iframe>`;
     }
 
-    /* Song: Tenu Leke — starts from 40th second (iOS-proof seek lock) */
+    /* Song: Tenu Leke — starts strictly from 40th second (iOS-proof seek lock) */
     const bgMusic = document.getElementById('bg-music');
     const musicBtn = document.getElementById('music-toggle');
     const SONG_START_SEC = 40.0;
@@ -952,8 +808,6 @@
         updateSideScrollCue();
       }, 1600);
     }
-    document.getElementById('open-trigger').addEventListener('click', openInvite);
-    openingOverlay.addEventListener('click', openInvite);
 
     /* Heart-Shaped Glittery Olive Scratch-to-Reveal Card */
     const sCanvas = document.getElementById('scratch-canvas');
@@ -967,7 +821,6 @@
       grad.addColorStop(1, '#314228');
       sCtx.fillStyle = grad;
       sCtx.fillRect(0, 0, 256, 236);
-
       for (let i = 0; i < 420; i++) {
         sCtx.fillStyle = Math.random() > 0.35 ? 'rgba(255, 243, 210, 0.55)' : 'rgba(255, 255, 255, 0.45)';
         sCtx.beginPath();
