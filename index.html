@@ -16,8 +16,6 @@
       --bg-deep: #062119;
       --bg-emerald: #0a3629;
       --bg-peacock: #104e3c;
-      --emerald-flap-1: #0f4d3b;
-      --emerald-flap-2: #0a382b;
       --royal-blue: #163d6b;
       --crimson: #7d192b;
       --gold: #e0b85c;
@@ -113,8 +111,7 @@
     }
 
     /* ============================================================
-       ROYAL EMERALD EMBOSSED ENVELOPE & IVORY WAX SEAL OPENING
-       (Inspired by your reference video, in Emerald Green & Gold)
+       ROYAL EMERALD EMBOSSED ENVELOPE & GRAND ORNATE WAX SEAL
        ============================================================ */
     #opening-overlay {
       position: fixed;
@@ -124,46 +121,36 @@
       background: #072c21;
       transition: opacity 0.85s ease, visibility 0.85s ease;
     }
-    #opening-overlay.done {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
+    #opening-overlay.done { opacity: 0; visibility: hidden; pointer-events: none; }
 
     .env-flap {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      transition: transform 1.05s cubic-bezier(0.65, 0, 0.25, 1), opacity 0.95s ease;
+      position: absolute; inset: 0; pointer-events: none;
+      transition: transform 1.1s cubic-bezier(0.65, 0, 0.25, 1), opacity 0.95s ease;
       will-change: transform;
     }
-
     .env-flap-top {
       background:
-        repeating-radial-gradient(circle at 50% 0%, rgba(255, 240, 189, 0.04) 0px, rgba(255, 240, 189, 0.04) 2px, transparent 2px, transparent 18px),
-        linear-gradient(180deg, #135c46 0%, #0b3c2d 100%);
+        repeating-radial-gradient(circle at 50% 0%, rgba(255, 240, 189, 0.045) 0px, rgba(255, 240, 189, 0.045) 1.5px, transparent 1.5px, transparent 20px),
+        linear-gradient(180deg, #15644c 0%, #0b3c2d 100%);
       clip-path: polygon(0 0, 100% 0, 50% 54%);
       z-index: 3;
-      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.52));
+      filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.55));
     }
-
     .env-flap-bottom {
       background:
-        repeating-radial-gradient(circle at 50% 100%, rgba(255, 240, 189, 0.04) 0px, rgba(255, 240, 189, 0.04) 2px, transparent 2px, transparent 18px),
+        repeating-radial-gradient(circle at 50% 100%, rgba(255, 240, 189, 0.045) 0px, rgba(255, 240, 189, 0.045) 1.5px, transparent 1.5px, transparent 20px),
         linear-gradient(0deg, #0d4535 0%, #093225 100%);
       clip-path: polygon(0 100%, 100% 100%, 50% 48%);
       z-index: 2;
       filter: drop-shadow(0 -8px 20px rgba(0, 0, 0, 0.35));
     }
-
     .env-flap-left {
-      background: linear-gradient(90deg, #0b3e2f 0%, #11523f 100%);
+      background: linear-gradient(90deg, #0a3a2c 0%, #125642 100%);
       clip-path: polygon(0 0, 52% 50%, 0 100%);
       z-index: 1;
     }
-
     .env-flap-right {
-      background: linear-gradient(270deg, #0b3e2f 0%, #11523f 100%);
+      background: linear-gradient(270deg, #0a3a2c 0%, #125642 100%);
       clip-path: polygon(100% 0, 48% 50%, 100% 100%);
       z-index: 1;
     }
@@ -173,105 +160,45 @@
     #opening-overlay.opened .env-flap-left { transform: translateX(-105%); }
     #opening-overlay.opened .env-flap-right { transform: translateX(105%); }
 
-    /* Center Glowing Ring + Circular Ivory/Gold Wax Seal */
+    /* Grand Ornate Crest Seal */
     .wax-seal-trigger {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 10;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      cursor: pointer;
-      user-select: none;
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      z-index: 10; display: flex; flex-direction: column; align-items: center;
+      cursor: pointer; user-select: none;
       transition: transform 0.6s ease, opacity 0.55s ease;
     }
     #opening-overlay.opened .wax-seal-trigger {
-      transform: translate(-50%, -50%) scale(1.22);
-      opacity: 0;
-      pointer-events: none;
+      transform: translate(-50%, -50%) scale(1.25); opacity: 0; pointer-events: none;
     }
 
-    .wax-ring-glow {
-      position: relative;
-      width: 148px;
-      height: 148px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle, rgba(255, 240, 189, 0.35) 0%, rgba(224, 184, 92, 0.14) 52%, transparent 72%);
-      animation: sealGlow 2.2s ease-in-out infinite;
+    .seal-halo {
+      position: relative; width: 228px; height: 228px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle, rgba(255, 240, 189, 0.38) 0%, rgba(224, 184, 92, 0.16) 48%, transparent 72%);
+      animation: sealBreath 2.6s ease-in-out infinite;
     }
-    @keyframes sealGlow {
-      0%, 100% { box-shadow: 0 0 24px rgba(255, 240, 189, 0.35); transform: scale(1); }
-      50% { box-shadow: 0 0 48px rgba(255, 240, 189, 0.8), 0 0 70px rgba(224, 184, 92, 0.45); transform: scale(1.04); }
+    @keyframes sealBreath {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 18px rgba(255, 240, 189, 0.38)); }
+      50% { transform: scale(1.045); filter: drop-shadow(0 0 38px rgba(255, 240, 189, 0.78)); }
     }
 
-    .wax-seal-disc {
-      width: 118px;
-      height: 118px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 32% 28%, #fffdf8 0%, #f5ece0 52%, #dfd2be 100%);
-      border: 3px solid #d4af50;
-      box-shadow:
-        inset 0 2px 6px rgba(255, 255, 255, 0.9),
-        inset 0 -4px 10px rgba(120, 92, 48, 0.28),
-        0 12px 30px rgba(0, 0, 0, 0.48);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .wax-seal-inner {
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(180, 140, 62, 0.65);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .seal-mk {
-      font-family: 'Cinzel', 'Cormorant Garamond', serif;
-      font-size: 32px;
-      font-weight: 700;
-      letter-spacing: 3px;
-      color: #0b3c2d;
-      line-height: 1;
-    }
-    .seal-amp {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 16px;
-      font-style: italic;
-      color: #9c7221;
-      margin: 0 -2px;
-    }
-    .seal-date {
-      font-family: 'Cinzel', serif;
-      font-size: 8.5px;
-      font-weight: 600;
-      letter-spacing: 1.8px;
-      color: #7c5c1d;
-      margin-top: 4px;
+    .seal-crest-svg {
+      width: 210px; height: 210px;
+      filter: drop-shadow(0 14px 32px rgba(0, 0, 0, 0.58));
     }
 
     .tap-to-open-text {
-      margin-top: 18px;
+      margin-top: 14px; padding: 10px 26px; border-radius: 999px;
+      border: 1.5px solid rgba(255, 240, 189, 0.75);
+      background: rgba(6, 33, 25, 0.78); backdrop-filter: blur(8px);
       font-family: 'Cinzel', 'Noto Serif Devanagari', serif;
-      font-size: 13.5px;
-      font-weight: 600;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--gold-light);
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
-      animation: fadeTap 1.8s ease-in-out infinite;
+      font-size: 13.5px; font-weight: 600; letter-spacing: 2.5px;
+      text-transform: uppercase; color: var(--gold-light);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+      animation: fadeTap 1.9s ease-in-out infinite;
     }
-    body.lang-hi .tap-to-open-text { letter-spacing: 0; font-size: 15px; }
-    @keyframes fadeTap { 0%, 100% { opacity: 0.72; } 50% { opacity: 1; } }
+    body.lang-hi .tap-to-open-text { letter-spacing: 0; font-size: 15.5px; text-transform: none; }
+    @keyframes fadeTap { 0%, 100% { opacity: 0.78; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-2px); } }
 
     #glitter-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 6; pointer-events: none; }
         main { position: relative; z-index: 10; width: 100%; max-width: 520px; margin: 0 auto; padding-bottom: 84px; overflow-x: hidden; }
@@ -288,30 +215,17 @@
     .invocation-row { font-family: 'Noto Serif Devanagari', serif; font-size: 13.5px; line-height: 1.8; color: var(--gold-light); display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 6px; margin-bottom: 16px; }
     .hero-eyebrow { display: inline-block; padding: 5px 18px; border-radius: 999px; border: 1px solid rgba(224, 184, 92, 0.58); background: rgba(224, 184, 92, 0.14); font-size: 13.5px; font-weight: 600; color: var(--gold-light); margin-bottom: 18px; }
 
-    /* Clean, Regal Serif Couple Title (No Clipping) */
     .hero-title {
       font-family: 'Cinzel', 'Cormorant Garamond', serif;
-      font-size: clamp(36px, 9.8vw, 56px);
-      font-weight: 600;
-      letter-spacing: 3px;
-      line-height: 1.18;
+      font-size: clamp(36px, 9.8vw, 56px); font-weight: 600; letter-spacing: 3px; line-height: 1.18;
       background: linear-gradient(180deg, #fff9e6 0%, #f0cf7b 52%, #bd8d2c 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      padding: 4px 12px;
-      filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.55));
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+      padding: 4px 12px; filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.55));
     }
     .hero-weds {
-      display: block;
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 24px;
-      font-weight: 500;
-      letter-spacing: 1px;
-      color: var(--gold-light);
-      -webkit-text-fill-color: var(--gold-light);
-      margin: 4px 0;
+      display: block; font-family: 'Cormorant Garamond', serif; font-style: italic;
+      font-size: 24px; font-weight: 500; letter-spacing: 1px;
+      color: var(--gold-light); -webkit-text-fill-color: var(--gold-light); margin: 4px 0;
     }
 
     .gold-rule { width: 124px; height: 1.5px; margin: 20px auto; background: linear-gradient(90deg, transparent, var(--gold-light), var(--marigold), var(--gold-light), transparent); }
@@ -468,11 +382,11 @@
     body.lang-hi, body.lang-hi * { letter-spacing: 0 !important; word-spacing: normal !important; font-feature-settings: "kern" 1, "liga" 1; }
   </style>
 </head>
-<body class="locked lang-hi">
+  <body class="locked lang-hi">
 
-  <!-- YOUR SONG: Tenu Leke (plays from 40th second) -->
-  <audio id="bg-music" loop preload="auto">
-    <source src="https://res.cloudinary.com/tiwhmdbf/video/upload/v1798475918/Sonu_Nigam_Mahalakshmi_Iyer_-_Tenu_Leke__mp3.pm.m4a" type="audio/mp4">
+  <!-- YOUR SONG: Tenu Leke — #t=40 forces mobile Safari/Chrome to start at 40s -->
+  <audio id="bg-music" loop preload="auto" playsinline>
+    <source src="https://res.cloudinary.com/tiwhmdbf/video/upload/v1798475918/Sonu_Nigam_Mahalakshmi_Iyer_-_Tenu_Leke__mp3.pm.m4a#t=40" type="audio/mp4">
   </audio>
 
   <button id="music-toggle" type="button" aria-label="Toggle music">🔇</button>
@@ -491,7 +405,7 @@
   <canvas id="ambient-canvas"></canvas>
   <div id="flower-shower"></div>
 
-  <!-- ROYAL EMERALD EMBOSSED ENVELOPE OPENING (4 FOLDING FLAPS + WAX SEAL) -->
+  <!-- ROYAL EMERALD EMBOSSED ENVELOPE WITH GRAND ORNATE M&K WAX SEAL -->
   <div id="opening-overlay">
     <div class="env-flap env-flap-left"></div>
     <div class="env-flap env-flap-right"></div>
@@ -499,19 +413,68 @@
     <div class="env-flap env-flap-top"></div>
     <canvas id="glitter-canvas"></canvas>
 
-    <div class="wax-seal-trigger" id="open-trigger" role="button" aria-label="Tap wax seal to open">
-      <div class="wax-ring-glow">
-        <div class="wax-seal-disc">
-          <div class="wax-seal-inner">
-            <div class="seal-mk">M<span class="seal-amp">&amp;</span>K</div>
-            <div class="seal-date">24·25 JAN</div>
-          </div>
-        </div>
+    <div class="wax-seal-trigger" id="open-trigger" role="button" aria-label="Tap royal seal to open">
+      <div class="seal-halo">
+        <svg class="seal-crest-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="crestGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff8d6"/>
+              <stop offset="45%" stop-color="#e3b852"/>
+              <stop offset="100%" stop-color="#9a6d17"/>
+            </linearGradient>
+            <radialGradient id="ivoryWax" cx="35%" cy="28%" r="72%">
+              <stop offset="0%" stop-color="#fffefb"/>
+              <stop offset="55%" stop-color="#f5ecdd"/>
+              <stop offset="100%" stop-color="#d8c8af"/>
+            </radialGradient>
+            <radialGradient id="emeraldRim" cx="50%" cy="50%" r="50%">
+              <stop offset="72%" stop-color="#0a3b2e"/>
+              <stop offset="100%" stop-color="#052119"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Outer decorative dotted aura -->
+          <circle cx="110" cy="110" r="102" fill="none" stroke="url(#crestGold)" stroke-width="1.2" stroke-dasharray="2.5 6"/>
+
+          <!-- Outer emerald scalloped halo ring -->
+          <circle cx="110" cy="110" r="91" fill="url(#emeraldRim)" stroke="url(#crestGold)" stroke-width="2.4"/>
+
+          <!-- Botanical laurel leaves left & right -->
+          <path d="M40 148 C24 128, 22 96, 36 70 C38 94, 42 120, 54 140 Z" fill="url(#crestGold)" opacity="0.9"/>
+          <path d="M180 148 C196 128, 198 96, 184 70 C182 94, 178 120, 166 140 Z" fill="url(#crestGold)" opacity="0.9"/>
+          <path d="M54 164 C68 178, 86 184, 102 185 C88 176, 72 168, 60 156 Z" fill="url(#crestGold)" opacity="0.85"/>
+          <path d="M166 164 C152 178, 134 184, 118 185 C132 176, 148 168, 160 156 Z" fill="url(#crestGold)" opacity="0.85"/>
+
+          <!-- Top royal diamond crown -->
+          <polygon points="110,8 119,21 110,34 101,21" fill="url(#crestGold)" stroke="#fff8d6" stroke-width="0.9"/>
+          <circle cx="110" cy="21" r="2.6" fill="#0b3c2d"/>
+
+          <!-- Grand Ivory Wax Seal Disc -->
+          <circle cx="110" cy="110" r="76" fill="url(#ivoryWax)" stroke="url(#crestGold)" stroke-width="4.2"/>
+          <circle cx="110" cy="110" r="67" fill="none" stroke="#c79a38" stroke-width="1.2"/>
+          <circle cx="110" cy="110" r="62" fill="none" stroke="#c79a38" stroke-width="0.7" stroke-dasharray="3 3"/>
+
+          <!-- Ornamental flourish above & below M&K -->
+          <path d="M84 72 Q110 60 136 72" fill="none" stroke="#b38424" stroke-width="1.2" stroke-linecap="round"/>
+          <circle cx="110" cy="64" r="2.2" fill="#b38424"/>
+          <path d="M80 144 Q110 154 140 144" fill="none" stroke="#b38424" stroke-width="1.2" stroke-linecap="round"/>
+
+          <!-- Intertwined Regal Serif Monogram -->
+          <text x="110" y="118" text-anchor="middle" fill="#0a3b2e" font-family="Cinzel, serif" font-size="44" font-weight="700" letter-spacing="4">M<tspan font-family="Cormorant Garamond, serif" font-style="italic" font-size="30" fill="#b38424" dx="-2" dy="-3">&amp;</tspan><tspan dx="-2" dy="3">K</tspan></text>
+
+          <!-- Date engraved below -->
+          <text x="110" y="138" text-anchor="middle" fill="#8b651a" font-family="Cinzel, serif" font-size="11" font-weight="600" letter-spacing="2.4">24 · 25 JAN 2027</text>
+
+          <!-- Subtle sparkle dots around rim -->
+          <circle cx="32" cy="110" r="2.8" fill="#fff3c4"/>
+          <circle cx="188" cy="110" r="2.8" fill="#fff3c4"/>
+          <circle cx="110" cy="196" r="2.6" fill="#fff3c4"/>
+        </svg>
       </div>
       <div class="tap-to-open-text" data-en="Tap to Open" data-hi="खोलने के लिए टैप करें">खोलने के लिए टैप करें</div>
     </div>
   </div>
-    <main>
+      <main>
     <section class="stage-hero" id="sec-hero">
       <div class="hero-inner">
         <div class="invocation-row">
@@ -828,7 +791,8 @@
     </section>
   </main>
 
-    <script>
+  <footer data-en="With love, Manan &amp; Khushi" data-hi="सप्रेम, मनन एवं खुशी">सप्रेम, मनन एवं खुशी</footer>
+      <script>
     const MEDIA_CONFIG = {
       haldi: "https://player.cloudinary.com/embed/?cloud_name=tiwhmdbf&public_id=authenticated_video_d31df7e1ea830352a54fa9c4a9c2222ede7c26f59afa6922329415aa0790cfc6&autoplay=true&muted=true&loop=true&controls=false",
       sangeet: "https://player.cloudinary.com/embed/?cloud_name=tiwhmdbf&public_id=authenticated_video_8c8f2146632082e7bb73439b89b5a803bc4836be366f1fc72fe30d66d350f29b&autoplay=true&muted=true&loop=true&controls=false",
@@ -847,31 +811,43 @@
     }
 
     /* ============================================================
-       SONG: Tenu Leke — starts from 40th second
+       SONG: Tenu Leke — iOS Safari-proof seek to 40th second
        ============================================================ */
     const bgMusic = document.getElementById('bg-music');
     const musicBtn = document.getElementById('music-toggle');
     const SONG_START_SEC = 40.0;
-    let songSeeked = false;
+    let enforceStartSeek = true;
+
+    function forceSeekTo40() {
+      if (!enforceStartSeek) return;
+      try {
+        if (bgMusic.currentTime < SONG_START_SEC - 0.5) {
+          bgMusic.currentTime = SONG_START_SEC;
+        }
+        if (bgMusic.currentTime >= SONG_START_SEC - 0.5) {
+          enforceStartSeek = false;
+        }
+      } catch (e) {}
+    }
+
+    bgMusic.addEventListener('loadedmetadata', forceSeekTo40);
+    bgMusic.addEventListener('canplay', forceSeekTo40);
+    bgMusic.addEventListener('playing', forceSeekTo40);
+    bgMusic.addEventListener('timeupdate', () => {
+      if (enforceStartSeek && bgMusic.currentTime < SONG_START_SEC - 0.5) {
+        forceSeekTo40();
+      }
+    });
 
     function playFromForty() {
       bgMusic.muted = false;
-      try {
-        if (!songSeeked || bgMusic.currentTime < SONG_START_SEC) {
-          bgMusic.currentTime = SONG_START_SEC;
-          songSeeked = true;
-        }
-      } catch (e) {}
       bgMusic.play().then(() => {
+        forceSeekTo40();
         musicBtn.textContent = '🎵';
       }).catch(() => {
         musicBtn.textContent = '🔇';
       });
     }
-
-    bgMusic.addEventListener('loadedmetadata', () => {
-      try { bgMusic.currentTime = SONG_START_SEC; songSeeked = true; } catch (e) {}
-    });
 
     musicBtn.addEventListener('click', () => {
       if (bgMusic.paused) {
@@ -915,33 +891,72 @@
       }
     }
 
+    /* ============================================================
+       CINEMATIC 4-POINT DIAMOND STARS & SOFT BOKEH GLITTER
+       ============================================================ */
+    function drawDiamondStar(ctx, x, y, r, color, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.shadowColor = color;
+      ctx.shadowBlur = r * 1.9;
+      ctx.beginPath();
+      ctx.moveTo(x, y - r);
+      ctx.quadraticCurveTo(x + r * 0.16, y - r * 0.16, x + r, y);
+      ctx.quadraticCurveTo(x + r * 0.16, y + r * 0.16, x, y + r);
+      ctx.quadraticCurveTo(x - r * 0.16, y + r * 0.16, x - r, y);
+      ctx.quadraticCurveTo(x - r * 0.16, y - r * 0.16, x, y - r);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
     const glitterCanvas = document.getElementById('glitter-canvas');
     const gCtx = glitterCanvas.getContext('2d');
     let gParticles = [], glitterActive = true;
     function resizeGlitter() { glitterCanvas.width = window.innerWidth; glitterCanvas.height = window.innerHeight; }
     resizeGlitter(); window.addEventListener('resize', resizeGlitter);
-    for (let i = 0; i < 190; i++) {
-      gParticles.push({ x: Math.random()*window.innerWidth, y: Math.random()*window.innerHeight, r: Math.random()*2.2+0.6, phase: Math.random()*6.28, speed: 0.03+Math.random()*0.07, hue: Math.random()>0.3?'#fff0bd':'#82f0cc' });
+
+    for (let i = 0; i < 65; i++) {
+      gParticles.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: Math.random() * 6 + 2.5,
+        vy: -0.15 - Math.random() * 0.35,
+        phase: Math.random() * 6.28,
+        speed: 0.02 + Math.random() * 0.04,
+        star: Math.random() > 0.38,
+        color: Math.random() > 0.25 ? '#fff3c4' : '#96f2d4'
+      });
     }
+
     function drawGlitter() {
       if (!glitterActive) return;
-      gCtx.clearRect(0,0,glitterCanvas.width,glitterCanvas.height);
+      gCtx.clearRect(0, 0, glitterCanvas.width, glitterCanvas.height);
       for (const p of gParticles) {
         p.phase += p.speed;
-        const alpha = 0.22 + 0.78 * Math.abs(Math.sin(p.phase));
-        gCtx.save(); gCtx.globalAlpha = alpha; gCtx.fillStyle = p.hue;
-        gCtx.beginPath(); gCtx.arc(p.x,p.y,p.r,0,Math.PI*2); gCtx.fill();
-        if (alpha > 0.85 && p.r > 1.5) {
-          gCtx.strokeStyle = '#fff9e6'; gCtx.lineWidth = 0.8;
-          gCtx.beginPath(); gCtx.moveTo(p.x-p.r*2.8,p.y); gCtx.lineTo(p.x+p.r*2.8,p.y);
-          gCtx.moveTo(p.x,p.y-p.r*2.8); gCtx.lineTo(p.x,p.y+p.r*2.8); gCtx.stroke();
+        p.y += p.vy;
+        if (p.y < -16) { p.y = glitterCanvas.height + 16; p.x = Math.random() * glitterCanvas.width; }
+        const twinkle = 0.15 + 0.85 * Math.pow(Math.abs(Math.sin(p.phase)), 1.6);
+        if (p.star) {
+          drawDiamondStar(gCtx, p.x, p.y, p.r * 1.45, p.color, twinkle);
+        } else {
+          gCtx.save();
+          gCtx.globalAlpha = twinkle * 0.45;
+          gCtx.fillStyle = p.color;
+          gCtx.shadowColor = p.color;
+          gCtx.shadowBlur = 10;
+          gCtx.beginPath();
+          gCtx.arc(p.x, p.y, p.r * 0.55, 0, Math.PI * 2);
+          gCtx.fill();
+          gCtx.restore();
         }
-        gCtx.restore();
       }
       requestAnimationFrame(drawGlitter);
     }
     drawGlitter();
 
+    /* Ambient Burst Canvas — Tumbling Gold Foil Confetti & Diamond Stars */
     const ambCanvas = document.getElementById('ambient-canvas');
     const aCtx = ambCanvas.getContext('2d');
     let aParticles = [];
@@ -949,35 +964,45 @@
     resizeAmbient(); window.addEventListener('resize', resizeAmbient);
 
     function drawAmbient() {
-      aCtx.clearRect(0,0,ambCanvas.width,ambCanvas.height);
+      aCtx.clearRect(0, 0, ambCanvas.width, ambCanvas.height);
       for (let i = aParticles.length - 1; i >= 0; i--) {
         const p = aParticles[i];
-        p.x += p.vx; p.y += p.vy; p.vy += p.g || 0; p.life -= p.decay || 0.012;
-        if (p.life <= 0 || p.y > ambCanvas.height + 20) { aParticles.splice(i, 1); continue; }
-        aCtx.save(); aCtx.globalAlpha = Math.max(0, p.life); aCtx.fillStyle = p.color;
-        aCtx.beginPath(); aCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2); aCtx.fill();
-        if (p.star) {
-          aCtx.strokeStyle = '#fffdf0'; aCtx.lineWidth = 1.1;
-          aCtx.beginPath();
-          aCtx.moveTo(p.x - p.r * 2.8, p.y); aCtx.lineTo(p.x + p.r * 2.8, p.y);
-          aCtx.moveTo(p.x, p.y - p.r * 2.8); aCtx.lineTo(p.x, p.y + p.r * 2.8);
-          aCtx.stroke();
+        p.x += p.vx; p.y += p.vy; p.vy += p.g || 0;
+        p.rot += p.rotSpeed;
+        p.life -= p.decay;
+        if (p.life <= 0 || p.y > ambCanvas.height + 24) { aParticles.splice(i, 1); continue; }
+        if (p.kind === 'star') {
+          drawDiamondStar(aCtx, p.x, p.y, p.r * 2.1, p.color, Math.max(0, p.life));
+        } else {
+          aCtx.save();
+          aCtx.globalAlpha = Math.max(0, p.life);
+          aCtx.translate(p.x, p.y);
+          aCtx.rotate(p.rot);
+          aCtx.fillStyle = p.color;
+          aCtx.fillRect(-p.r, -p.r * 0.55, p.r * 2, p.r * 1.1);
+          aCtx.restore();
         }
-        aCtx.restore();
       }
       requestAnimationFrame(drawAmbient);
     }
     drawAmbient();
 
-    function burstSparkles(cx, cy, count = 45) {
-      const colors = ['#fff5cc', '#e0b85c', '#ffb84d', '#f28c28', '#8ef2d1', '#ffffff'];
+    function burstSparkles(cx, cy, count = 48) {
+      const colors = ['#fff8d6', '#e3b852', '#ffd166', '#f28c28', '#8ef2d1', '#ffffff'];
       for (let i = 0; i < count; i++) {
-        const angle = Math.random() * Math.PI * 2, speed = 1.8 + Math.random() * 6.2;
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 2.0 + Math.random() * 6.8;
         aParticles.push({
-          x: cx, y: cy, r: 1.8 + Math.random() * 3,
-          vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 2.2,
-          g: 0.06, life: 1, decay: 0.01 + Math.random() * 0.01,
-          star: Math.random() > 0.35,
+          x: cx, y: cy,
+          r: 2.6 + Math.random() * 3.8,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2.6,
+          g: 0.075,
+          rot: Math.random() * 6.28,
+          rotSpeed: (Math.random() - 0.5) * 0.25,
+          life: 1,
+          decay: 0.0085 + Math.random() * 0.009,
+          kind: Math.random() > 0.42 ? 'star' : 'foil',
           color: colors[Math.floor(Math.random() * colors.length)]
         });
       }
@@ -990,7 +1015,7 @@
         [window.innerWidth * 0.5,  window.innerHeight * 0.45],
         [window.innerWidth * 0.3,  window.innerHeight * 0.68],
         [window.innerWidth * 0.7,  window.innerHeight * 0.72]
-      ].forEach(([x, y]) => burstSparkles(x, y, 28));
+      ].forEach(([x, y]) => burstSparkles(x, y, 22));
     }
 
     document.getElementById('varsha-btn').addEventListener('click', () => {
@@ -999,7 +1024,7 @@
     });
     document.getElementById('glitter-btn').addEventListener('click', addGlitterBurst);
 
-    /* Unfold 4-Flap Royal Envelope + Play Song at 40s + Sparkle Ring Burst */
+    /* Unfold 4-Flap Royal Envelope + Play Song at 40s + Sparkle Burst */
     const openingOverlay = document.getElementById('opening-overlay');
     let opened = false;
     function openInvite() {
@@ -1007,7 +1032,7 @@
       opened = true;
       window.scrollTo(0, 0);
       playFromForty();
-      burstSparkles(window.innerWidth / 2, window.innerHeight / 2, 70);
+      burstSparkles(window.innerWidth / 2, window.innerHeight / 2, 75);
       pourFlowers(38);
       openingOverlay.classList.add('opened');
       document.body.classList.remove('locked');
@@ -1095,3 +1120,7 @@
   </script>
 </body>
 </html>
+    
+    
+  
+    
