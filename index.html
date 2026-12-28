@@ -10,12 +10,14 @@
   <link rel="preconnect" href="https://player.cloudinary.com" crossorigin>
   <link rel="dns-prefetch" href="https://player.cloudinary.com">
   <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-deep: #041914;
-      --bg-emerald: #083328;
-      --bg-peacock: #0d4a3a;
+      --bg-deep: #062119;
+      --bg-emerald: #0a3629;
+      --bg-peacock: #104e3c;
+      --emerald-flap-1: #0f4d3b;
+      --emerald-flap-2: #0a382b;
       --royal-blue: #163d6b;
       --crimson: #7d192b;
       --gold: #e0b85c;
@@ -50,10 +52,9 @@
     body {
       font-family: 'Poppins', 'Noto Serif Devanagari', sans-serif;
       background:
-        radial-gradient(circle at 15% 10%, rgba(224, 184, 92, 0.2), transparent 40%),
-        radial-gradient(circle at 85% 28%, rgba(28, 138, 104, 0.3), transparent 42%),
-        radial-gradient(circle at 50% 68%, rgba(242, 140, 40, 0.14), transparent 45%),
-        linear-gradient(180deg, #041914 0%, #093529 30%, #0d4234 62%, #051e17 100%);
+        radial-gradient(circle at 15% 10%, rgba(224, 184, 92, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 28%, rgba(28, 138, 104, 0.28), transparent 42%),
+        linear-gradient(180deg, #062119 0%, #0b3d2e 32%, #0e4a38 64%, #051c15 100%);
       color: var(--ivory);
       min-height: 100vh;
     }
@@ -63,7 +64,7 @@
     /* Floating Controls */
     #music-toggle {
       position: fixed; top: 14px; left: 14px; z-index: 420; width: 42px; height: 42px;
-      border-radius: 50%; border: 1.5px solid var(--gold); background: rgba(4, 25, 20, 0.92);
+      border-radius: 50%; border: 1.5px solid var(--gold); background: rgba(6, 33, 25, 0.92);
       color: var(--gold-light); font-size: 18px; display: flex; align-items: center;
       justify-content: center; cursor: pointer; backdrop-filter: blur(12px);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
@@ -91,7 +92,7 @@
 
     .lang-toggle {
       position: fixed; top: 14px; right: 16px; z-index: 420; display: flex; gap: 2px;
-      background: rgba(4, 25, 20, 0.92); backdrop-filter: blur(12px);
+      background: rgba(6, 33, 25, 0.92); backdrop-filter: blur(12px);
       border: 1.5px solid var(--gold); border-radius: 999px; padding: 4px 6px;
       box-shadow: 0 8px 24px rgba(0,0,0,0.45);
     }
@@ -111,69 +112,209 @@
       100% { transform: translateY(108vh) translateX(var(--drift, 40px)) rotate(var(--spin, 420deg)) scale(1.06); opacity: 0; }
     }
 
-    /* 100% Solid Royal Opening Overlay */
+    /* ============================================================
+       ROYAL EMERALD EMBOSSED ENVELOPE & IVORY WAX SEAL OPENING
+       (Inspired by your reference video, in Emerald Green & Gold)
+       ============================================================ */
     #opening-overlay {
-      position: fixed; inset: 0; z-index: 300; display: flex; align-items: center; justify-content: center;
-      overflow: hidden; background: #041c15;
-      background-image: radial-gradient(circle at 50% 24%, #146951 0%, #093d2f 48%, #041c15 100%);
-      opacity: 1; transition: opacity 0.95s ease, visibility 0.95s ease;
-    }
-    #opening-overlay.done { opacity: 0; visibility: hidden; pointer-events: none; }
-    #glitter-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
-
-    .opening-center {
-      position: relative; z-index: 4; text-align: center; padding: 24px 12px;
-      cursor: pointer; user-select: none; width: 100%; max-width: 440px;
+      position: fixed;
+      inset: 0;
+      z-index: 300;
       overflow: hidden;
-      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+      background: #072c21;
+      transition: opacity 0.85s ease, visibility 0.85s ease;
     }
-    #opening-overlay.opened .opening-center { transform: scale(1.1); opacity: 0; pointer-events: none; }
-
-    .opening-blessing { font-family: 'Noto Serif Devanagari', serif; font-size: 13.5px; font-weight: 600; color: var(--gold-light); margin-bottom: 10px; }
-    .opening-names {
-      font-family: 'Great Vibes', cursive; font-size: clamp(46px, 12.5vw, 72px); line-height: 1.04;
-      background: linear-gradient(180deg, #fff9e3 0%, #f0cf7b 52%, #b98928 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 6px 22px rgba(0, 0, 0, 0.75)); margin-bottom: 8px;
+    #opening-overlay.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
     }
 
-    .elephant-stage { position: relative; width: 100%; max-width: 420px; height: auto; aspect-ratio: 430 / 215; margin: 4px auto 16px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-    .ele-svg { width: 100%; height: 100%; filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.65)); }
-    .ele-trunk-l { transform-origin: 124px 102px; animation: eleTrumpet 2.2s ease-in-out infinite; }
-    @keyframes eleTrumpet { 0%, 100% { transform: rotate(0deg); } 45% { transform: rotate(-6deg); } 72% { transform: rotate(-2deg); } }
-
-    .trumpet-note { animation: noteBurst 1.9s ease-in-out infinite; transform-origin: center; }
-    .tn-2 { animation-delay: 0.35s; } .tn-3 { animation-delay: 0.7s; }
-    @keyframes noteBurst {
-      0% { opacity: 0.25; transform: translateY(6px) scale(0.75); }
-      50% { opacity: 1; transform: translateY(-6px) scale(1.18); }
-      100% { opacity: 0.2; transform: translateY(-18px) scale(0.8); }
+    .env-flap {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      transition: transform 1.05s cubic-bezier(0.65, 0, 0.25, 1), opacity 0.95s ease;
+      will-change: transform;
     }
 
-    .tap-label {
-      display: inline-block; font-size: 15px; font-weight: 700; color: #062119;
-      padding: 12px 26px; border-radius: 999px; border: 1.5px solid #fff4d1;
-      background: linear-gradient(135deg, #fff0bd 0%, #e0b85c 55%, #c29232 100%);
-      box-shadow: 0 0 26px rgba(224, 184, 92, 0.55), 0 10px 24px rgba(0, 0, 0, 0.4);
-      animation: pulseCta 1.9s ease-in-out infinite;
+    .env-flap-top {
+      background:
+        repeating-radial-gradient(circle at 50% 0%, rgba(255, 240, 189, 0.04) 0px, rgba(255, 240, 189, 0.04) 2px, transparent 2px, transparent 18px),
+        linear-gradient(180deg, #135c46 0%, #0b3c2d 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 54%);
+      z-index: 3;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.52));
     }
-    @keyframes pulseCta { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+
+    .env-flap-bottom {
+      background:
+        repeating-radial-gradient(circle at 50% 100%, rgba(255, 240, 189, 0.04) 0px, rgba(255, 240, 189, 0.04) 2px, transparent 2px, transparent 18px),
+        linear-gradient(0deg, #0d4535 0%, #093225 100%);
+      clip-path: polygon(0 100%, 100% 100%, 50% 48%);
+      z-index: 2;
+      filter: drop-shadow(0 -8px 20px rgba(0, 0, 0, 0.35));
+    }
+
+    .env-flap-left {
+      background: linear-gradient(90deg, #0b3e2f 0%, #11523f 100%);
+      clip-path: polygon(0 0, 52% 50%, 0 100%);
+      z-index: 1;
+    }
+
+    .env-flap-right {
+      background: linear-gradient(270deg, #0b3e2f 0%, #11523f 100%);
+      clip-path: polygon(100% 0, 48% 50%, 100% 100%);
+      z-index: 1;
+    }
+
+    #opening-overlay.opened .env-flap-top { transform: translateY(-105%); }
+    #opening-overlay.opened .env-flap-bottom { transform: translateY(105%); }
+    #opening-overlay.opened .env-flap-left { transform: translateX(-105%); }
+    #opening-overlay.opened .env-flap-right { transform: translateX(105%); }
+
+    /* Center Glowing Ring + Circular Ivory/Gold Wax Seal */
+    .wax-seal-trigger {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.6s ease, opacity 0.55s ease;
+    }
+    #opening-overlay.opened .wax-seal-trigger {
+      transform: translate(-50%, -50%) scale(1.22);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .wax-ring-glow {
+      position: relative;
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(255, 240, 189, 0.35) 0%, rgba(224, 184, 92, 0.14) 52%, transparent 72%);
+      animation: sealGlow 2.2s ease-in-out infinite;
+    }
+    @keyframes sealGlow {
+      0%, 100% { box-shadow: 0 0 24px rgba(255, 240, 189, 0.35); transform: scale(1); }
+      50% { box-shadow: 0 0 48px rgba(255, 240, 189, 0.8), 0 0 70px rgba(224, 184, 92, 0.45); transform: scale(1.04); }
+    }
+
+    .wax-seal-disc {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #fffdf8 0%, #f5ece0 52%, #dfd2be 100%);
+      border: 3px solid #d4af50;
+      box-shadow:
+        inset 0 2px 6px rgba(255, 255, 255, 0.9),
+        inset 0 -4px 10px rgba(120, 92, 48, 0.28),
+        0 12px 30px rgba(0, 0, 0, 0.48);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wax-seal-inner {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(180, 140, 62, 0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .seal-mk {
+      font-family: 'Cinzel', 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: #0b3c2d;
+      line-height: 1;
+    }
+    .seal-amp {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-style: italic;
+      color: #9c7221;
+      margin: 0 -2px;
+    }
+    .seal-date {
+      font-family: 'Cinzel', serif;
+      font-size: 8.5px;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      color: #7c5c1d;
+      margin-top: 4px;
+    }
+
+    .tap-to-open-text {
+      margin-top: 18px;
+      font-family: 'Cinzel', 'Noto Serif Devanagari', serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+      animation: fadeTap 1.8s ease-in-out infinite;
+    }
+    body.lang-hi .tap-to-open-text { letter-spacing: 0; font-size: 15px; }
+    @keyframes fadeTap { 0%, 100% { opacity: 0.72; } 50% { opacity: 1; } }
+
+    #glitter-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 6; pointer-events: none; }
         main { position: relative; z-index: 10; width: 100%; max-width: 520px; margin: 0 auto; padding-bottom: 84px; overflow-x: hidden; }
 
     .stage-hero {
       position: relative; min-height: 92vh; display: flex; flex-direction: column;
       align-items: center; justify-content: center; padding: 84px 18px 56px; text-align: center;
       overflow: hidden;
-      background: radial-gradient(ellipse at 50% 0%, rgba(255, 240, 189, 0.36) 0%, rgba(20, 122, 92, 0.24) 42%, transparent 74%),
-                  linear-gradient(180deg, #041914 0%, #0d4637 52%, #06241c 100%);
+      background: radial-gradient(ellipse at 50% 0%, rgba(255, 240, 189, 0.34) 0%, rgba(20, 122, 92, 0.24) 42%, transparent 74%),
+                  linear-gradient(180deg, #062119 0%, #0d4637 52%, #06241c 100%);
     }
     .hero-inner { position: relative; z-index: 2; width: 100%; }
     .inv-item { display: inline-block; white-space: nowrap; margin: 2px 6px; }
-    .invocation-row { font-family: 'Noto Serif Devanagari', serif; font-size: 13.5px; line-height: 1.8; color: var(--gold-light); display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 6px; margin-bottom: 14px; }
-    .hero-eyebrow { display: inline-block; padding: 5px 16px; border-radius: 999px; border: 1px solid rgba(224, 184, 92, 0.55); background: rgba(224, 184, 92, 0.14); font-size: 14px; font-weight: 600; color: var(--gold-light); margin-bottom: 14px; }
-    .hero-title { font-family: 'Great Vibes', cursive; font-size: clamp(56px, 15vw, 86px); line-height: 1.05; background: linear-gradient(180deg, #fff9e6 0%, #f0cf7b 52%, #bd8d2c 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 6px 26px rgba(0, 0, 0, 0.65)); }
-    .hero-amp { font-size: 0.7em; display: block; margin: -6px 0; }
-    .gold-rule { width: 124px; height: 1.5px; margin: 18px auto; background: linear-gradient(90deg, transparent, var(--gold-light), var(--marigold), var(--gold-light), transparent); }
+    .invocation-row { font-family: 'Noto Serif Devanagari', serif; font-size: 13.5px; line-height: 1.8; color: var(--gold-light); display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 6px; margin-bottom: 16px; }
+    .hero-eyebrow { display: inline-block; padding: 5px 18px; border-radius: 999px; border: 1px solid rgba(224, 184, 92, 0.58); background: rgba(224, 184, 92, 0.14); font-size: 13.5px; font-weight: 600; color: var(--gold-light); margin-bottom: 18px; }
+
+    /* Clean, Regal Serif Couple Title (No Clipping) */
+    .hero-title {
+      font-family: 'Cinzel', 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 9.8vw, 56px);
+      font-weight: 600;
+      letter-spacing: 3px;
+      line-height: 1.18;
+      background: linear-gradient(180deg, #fff9e6 0%, #f0cf7b 52%, #bd8d2c 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      padding: 4px 12px;
+      filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.55));
+    }
+    .hero-weds {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      color: var(--gold-light);
+      -webkit-text-fill-color: var(--gold-light);
+      margin: 4px 0;
+    }
+
+    .gold-rule { width: 124px; height: 1.5px; margin: 20px auto; background: linear-gradient(90deg, transparent, var(--gold-light), var(--marigold), var(--gold-light), transparent); }
     .hero-sub { font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif; font-size: 20px; line-height: 1.72; color: var(--sage-soft); max-width: 390px; margin: 0 auto 24px; text-align: center; }
 
     .scroll-cue { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 24px; color: var(--gold-light); font-size: 18px; font-weight: 600; text-decoration: none; animation: bounceCue 1.8s ease-in-out infinite; }
@@ -213,7 +354,6 @@
     .pair { display: inline-block; max-width: 100%; white-space: normal; }
     .letter-quote { font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif; font-size: 18.5px; line-height: 1.82; color: var(--ink); font-weight: 500; margin-top: 18px; text-align: center; }
 
-    /* Interactive Fun Action Buttons */
     .fun-btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
     .fun-action-btn {
       display: inline-flex; align-items: center; gap: 7px; padding: 10px 18px;
@@ -226,7 +366,7 @@
     .btn-blessings { background: linear-gradient(135deg, #ffe7c2, #ffb86c); color: #5c2204; }
     .btn-glitter { background: linear-gradient(135deg, #0d4a3a, #19755c); color: #fff0bd; }
 
-    /* 3 Royal Sealed Envelopes Date Reveal */
+    /* 3 Royal Sealed Envelopes */
     .envelope-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 18px auto 12px; max-width: 340px; }
     .royal-env {
       position: relative; border-radius: 16px; padding: 22px 16px; cursor: pointer;
@@ -303,7 +443,6 @@
     }
     .ev-note { font-size: 15.5px; color: var(--sage-soft); margin-top: 14px; line-height: 1.7; }
 
-    /* Family Blocks — Clean One Couple Per Line */
     .family-block { background: rgba(255, 255, 255, 0.72); border: 1px solid rgba(217, 176, 79, 0.48); border-radius: 16px; padding: 14px 12px; margin-bottom: 12px; }
     .fam-heading { font-family: 'Noto Serif Devanagari', 'Cormorant Garamond', serif; font-size: 19px; font-weight: 700; color: #b85c14; margin-bottom: 4px; }
     .fam-sub { display: block; font-size: 13.5px; font-weight: 500; color: var(--ink-soft); }
@@ -329,11 +468,11 @@
     body.lang-hi, body.lang-hi * { letter-spacing: 0 !important; word-spacing: normal !important; font-feature-settings: "kern" 1, "liga" 1; }
   </style>
 </head>
-  <body class="locked lang-hi">
+<body class="locked lang-hi">
 
-  <!-- SONG PLACEHOLDER: Replace src="song.mp3" with your MP3 link -->
+  <!-- YOUR SONG: Tenu Leke (plays from 40th second) -->
   <audio id="bg-music" loop preload="auto">
-    <source src="song.mp3" type="audio/mpeg">
+    <source src="https://res.cloudinary.com/tiwhmdbf/video/upload/v1798475918/Sonu_Nigam_Mahalakshmi_Iyer_-_Tenu_Leke__mp3.pm.m4a" type="audio/mp4">
   </audio>
 
   <button id="music-toggle" type="button" aria-label="Toggle music">🔇</button>
@@ -352,107 +491,27 @@
   <canvas id="ambient-canvas"></canvas>
   <div id="flower-shower"></div>
 
-  <!-- SOLID ROYAL OPENING WITH ORNATE WHITE & GOLD CEREMONIAL ELEPHANTS -->
+  <!-- ROYAL EMERALD EMBOSSED ENVELOPE OPENING (4 FOLDING FLAPS + WAX SEAL) -->
   <div id="opening-overlay">
+    <div class="env-flap env-flap-left"></div>
+    <div class="env-flap env-flap-right"></div>
+    <div class="env-flap env-flap-bottom"></div>
+    <div class="env-flap env-flap-top"></div>
     <canvas id="glitter-canvas"></canvas>
-    <div class="opening-center" id="open-trigger" role="button" aria-label="Tap to open invitation">
-      <div class="opening-blessing">॥ श्री गणेशाय नमः ॥ • ॥ श्री महावीराय नमः ॥</div>
-      <div class="opening-names">Manan &amp; Khushi</div>
 
-      <div class="elephant-stage">
-        <svg class="ele-svg" viewBox="0 0 430 215" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="ivorySkin" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#fffdf8"/><stop offset="52%" stop-color="#e9e1d4"/><stop offset="100%" stop-color="#c9beb0"/>
-            </linearGradient>
-            <linearGradient id="crimsonVelvet" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#9e1c30"/><stop offset="55%" stop-color="#741122"/><stop offset="100%" stop-color="#4d0914"/>
-            </linearGradient>
-            <linearGradient id="royalBlueSilk" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#1e538f"/><stop offset="55%" stop-color="#133763"/><stop offset="100%" stop-color="#0b213d"/>
-            </linearGradient>
-            <linearGradient id="zariGold" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#fff5cc"/><stop offset="45%" stop-color="#e0b650"/><stop offset="100%" stop-color="#9e6f18"/>
-            </linearGradient>
-          </defs>
-
-          <g class="trumpet-note"><path d="M215 24 L218 36 L230 39 L218 42 L215 54 L212 42 L200 39 L212 36 Z" fill="#fff0bd"/></g>
-          <g class="trumpet-note tn-2"><path d="M184 46 L186 53 L193 55 L186 57 L184 64 L182 57 L175 55 L182 53 Z" fill="#f28c28"/></g>
-          <g class="trumpet-note tn-3"><path d="M246 46 L248 53 L255 55 L248 57 L246 64 L244 57 L237 55 L244 53 Z" fill="#f28c28"/></g>
-          <text x="215" y="114" text-anchor="middle" fill="#fff0bd" font-family="Cormorant Garamond, serif" font-size="38" font-weight="700">M&amp;K</text>
-
-          <!-- LEFT ROYAL ELEPHANT -->
-          <g>
-            <path d="M28 124 Q14 146 18 168" fill="none" stroke="#b5a898" stroke-width="3.4" stroke-linecap="round"/>
-            <path d="M18 168 L13 180 L23 180 Z" fill="#741122" stroke="url(#zariGold)" stroke-width="0.9"/>
-            <path d="M36 138 L58 138 L57 184 L38 184 Z" fill="url(#ivorySkin)"/>
-            <path d="M62 142 L82 142 L81 182 L63 182 Z" fill="#d3c9ba"/>
-            <path d="M84 138 L106 138 L105 184 L86 184 Z" fill="url(#ivorySkin)"/>
-            <path d="M108 142 L126 142 L125 182 L109 182 Z" fill="#d3c9ba"/>
-            <rect x="35" y="169" width="24" height="6" rx="2.5" fill="url(#zariGold)"/>
-            <rect x="61" y="169" width="22" height="6" rx="2.5" fill="url(#zariGold)"/>
-            <rect x="83" y="169" width="24" height="6" rx="2.5" fill="url(#zariGold)"/>
-            <rect x="107" y="169" width="20" height="6" rx="2.5" fill="url(#zariGold)"/>
-            <path d="M28 124 C28 92, 54 78, 82 78 C108 78, 126 96, 124 124 C122 148, 98 156, 74 156 C48 156, 28 144, 28 124 Z" fill="url(#ivorySkin)"/>
-            <path d="M36 90 Q76 74 114 90 L110 144 Q76 154 40 144 Z" fill="url(#crimsonVelvet)" stroke="url(#zariGold)" stroke-width="2.4"/>
-            <path d="M44 95 Q76 82 106 95 L103 137 Q76 145 47 137 Z" fill="url(#royalBlueSilk)" stroke="url(#zariGold)" stroke-width="1.6"/>
-            <circle cx="75" cy="116" r="11" fill="none" stroke="url(#zariGold)" stroke-width="1.4"/>
-            <circle cx="75" cy="116" r="4.5" fill="#f2b84b"/>
-            <circle cx="56" cy="104" r="2.2" fill="#fff0bd"/><circle cx="94" cy="104" r="2.2" fill="#fff0bd"/>
-            <circle cx="56" cy="128" r="2.2" fill="#fff0bd"/><circle cx="94" cy="128" r="2.2" fill="#fff0bd"/>
-            <path d="M44 146 L44 152 M56 149 L56 155 M68 151 L68 157 M80 151 L80 157 M92 149 L92 155 M104 146 L104 152" stroke="url(#zariGold)" stroke-width="2" stroke-linecap="round"/>
-            <path d="M104 116 Q118 128 134 118" fill="none" stroke="url(#zariGold)" stroke-width="2.8"/>
-            <ellipse cx="118" cy="98" rx="23" ry="22" fill="url(#ivorySkin)"/>
-            <path d="M102 82 Q119 64 138 86 L128 92 Q116 78 102 88 Z" fill="url(#zariGold)" stroke="#4d0914" stroke-width="0.6"/>
-            <circle cx="120" cy="76" r="3" fill="#9e1c30" stroke="#fff0bd" stroke-width="0.8"/>
-            <ellipse cx="101" cy="102" rx="13" ry="18" fill="#dfd5c7" stroke="url(#zariGold)" stroke-width="1.8"/>
-            <ellipse cx="100" cy="102" rx="7" ry="11" fill="#e8c3c8" opacity="0.55"/>
-            <circle cx="126" cy="94" r="2.8" fill="#1a120b"/>
-            <circle cx="127" cy="93" r="0.9" fill="#fff"/>
-            <path d="M132 110 Q152 114 157 100" fill="none" stroke="#fffdf7" stroke-width="3.6" stroke-linecap="round"/>
-            <path class="ele-trunk-l" d="M128 92 C148 84, 160 58, 152 38 C148 26, 134 32, 141 42 C145 48, 139 54, 134 48 C126 36, 134 20, 150 23 C170 28, 174 78, 146 108 C139 116, 131 116, 126 112 Z" fill="url(#ivorySkin)" stroke="#c2b6a4" stroke-width="0.9"/>
-          </g>
-
-          <!-- RIGHT ROYAL ELEPHANT (Mirrored) -->
-          <g transform="translate(430, 0) scale(-1, 1)">
-            <path d="M28 124 Q14 146 18 168" fill="none" stroke="#b5a898" stroke-width="3.4" stroke-linecap="round"/>
-            <path d="M18 168 L13 180 L23 180 Z" fill="#741122" stroke="url(#zariGold)" stroke-width="0.9"/>
-            <path d="M36 138 L58 138 L57 184 L38 184 Z" fill="url(#ivorySkin)"/>
-            <path d="M62 142 L82 142 L81 182 L63 182 Z" fill="#d3c9ba"/>
-            <path d="M84 138 L106 138 L105 184 L86 184 Z" fill="url(#ivorySkin)"/>
-            <path d="M108 142 L126 142 L125 182 L109 182 Z" fill="#d3c9ba"/>
-            <rect x="35" y="169" width="24" height="6" rx="2.5" fill="url(#zariGold)"/>
-            <rect x="61" y="169" width="22" height="6" rx="2.5" fill="url(#zariGold)"/>
-            <rect x="83" y="169" width="24" height="6" rx="2.5" fill="url(#zariGold)"/>
-            <rect x="107" y="169" width="20" height="6" rx="2.5" fill="url(#zariGold)"/>
-            <path d="M28 124 C28 92, 54 78, 82 78 C108 78, 126 96, 124 124 C122 148, 98 156, 74 156 C48 156, 28 144, 28 124 Z" fill="url(#ivorySkin)"/>
-            <path d="M36 90 Q76 74 114 90 L110 144 Q76 154 40 144 Z" fill="url(#crimsonVelvet)" stroke="url(#zariGold)" stroke-width="2.4"/>
-            <path d="M44 95 Q76 82 106 95 L103 137 Q76 145 47 137 Z" fill="url(#royalBlueSilk)" stroke="url(#zariGold)" stroke-width="1.6"/>
-            <circle cx="75" cy="116" r="11" fill="none" stroke="url(#zariGold)" stroke-width="1.4"/>
-            <circle cx="75" cy="116" r="4.5" fill="#f2b84b"/>
-            <circle cx="56" cy="104" r="2.2" fill="#fff0bd"/><circle cx="94" cy="104" r="2.2" fill="#fff0bd"/>
-            <circle cx="56" cy="128" r="2.2" fill="#fff0bd"/><circle cx="94" cy="128" r="2.2" fill="#fff0bd"/>
-            <path d="M44 146 L44 152 M56 149 L56 155 M68 151 L68 157 M80 151 L80 157 M92 149 L92 155 M104 146 L104 152" stroke="url(#zariGold)" stroke-width="2" stroke-linecap="round"/>
-            <path d="M104 116 Q118 128 134 118" fill="none" stroke="url(#zariGold)" stroke-width="2.8"/>
-            <ellipse cx="118" cy="98" rx="23" ry="22" fill="url(#ivorySkin)"/>
-            <path d="M102 82 Q119 64 138 86 L128 92 Q116 78 102 88 Z" fill="url(#zariGold)" stroke="#4d0914" stroke-width="0.6"/>
-            <circle cx="120" cy="76" r="3" fill="#9e1c30" stroke="#fff0bd" stroke-width="0.8"/>
-            <ellipse cx="101" cy="102" rx="13" ry="18" fill="#dfd5c7" stroke="url(#zariGold)" stroke-width="1.8"/>
-            <ellipse cx="100" cy="102" rx="7" ry="11" fill="#e8c3c8" opacity="0.55"/>
-            <circle cx="126" cy="94" r="2.8" fill="#1a120b"/>
-            <circle cx="127" cy="93" r="0.9" fill="#fff"/>
-            <path d="M132 110 Q152 114 157 100" fill="none" stroke="#fffdf7" stroke-width="3.6" stroke-linecap="round"/>
-            <path class="ele-trunk-l" d="M128 92 C148 84, 160 58, 152 38 C148 26, 134 32, 141 42 C145 48, 139 54, 134 48 C126 36, 134 20, 150 23 C170 28, 174 78, 146 108 C139 116, 131 116, 126 112 Z" fill="url(#ivorySkin)" stroke="#c2b6a4" stroke-width="0.9"/>
-          </g>
-
-          <line x1="20" y1="194" x2="410" y2="194" stroke="url(#zariGold)" stroke-width="1.5" stroke-dasharray="5 5"/>
-        </svg>
+    <div class="wax-seal-trigger" id="open-trigger" role="button" aria-label="Tap wax seal to open">
+      <div class="wax-ring-glow">
+        <div class="wax-seal-disc">
+          <div class="wax-seal-inner">
+            <div class="seal-mk">M<span class="seal-amp">&amp;</span>K</div>
+            <div class="seal-date">24·25 JAN</div>
+          </div>
+        </div>
       </div>
-
-      <div class="tap-label" data-en="Tap to Open Royal Invite ✨" data-hi="शाही आमंत्रण खोलने के लिए टैप करें ✨">शाही आमंत्रण खोलने के लिए टैप करें ✨</div>
+      <div class="tap-to-open-text" data-en="Tap to Open" data-hi="खोलने के लिए टैप करें">खोलने के लिए टैप करें</div>
     </div>
   </div>
-      <main>
+    <main>
     <section class="stage-hero" id="sec-hero">
       <div class="hero-inner">
         <div class="invocation-row">
@@ -461,7 +520,11 @@
           <span class="inv-item">॥ श्री गणेशाय नमः ॥</span>
         </div>
         <div class="hero-eyebrow" data-en="Parinay Bandhan" data-hi="परिणय बंधन">परिणय बंधन</div>
-        <h1 class="hero-title">Manan <span class="hero-amp">&amp;</span> Khushi</h1>
+        <h1 class="hero-title">
+          MANAN
+          <span class="hero-weds">weds</span>
+          KHUSHI
+        </h1>
         <div class="gold-rule"></div>
         <p class="hero-sub"
            data-en="Whenever moments of joy arrive in life,<br>your presence is dearly remembered.<br>One such auspicious occasion has arrived<br>in the Khemsara family."
@@ -765,8 +828,7 @@
     </section>
   </main>
 
-  <footer data-en="With love, Manan &amp; Khushi" data-hi="सप्रेम, मनन एवं खुशी">सप्रेम, मनन एवं खुशी</footer>
-      <script>
+    <script>
     const MEDIA_CONFIG = {
       haldi: "https://player.cloudinary.com/embed/?cloud_name=tiwhmdbf&public_id=authenticated_video_d31df7e1ea830352a54fa9c4a9c2222ede7c26f59afa6922329415aa0790cfc6&autoplay=true&muted=true&loop=true&controls=false",
       sangeet: "https://player.cloudinary.com/embed/?cloud_name=tiwhmdbf&public_id=authenticated_video_8c8f2146632082e7bb73439b89b5a803bc4836be366f1fc72fe30d66d350f29b&autoplay=true&muted=true&loop=true&controls=false",
@@ -784,11 +846,36 @@
       }
     }
 
+    /* ============================================================
+       SONG: Tenu Leke — starts from 40th second
+       ============================================================ */
     const bgMusic = document.getElementById('bg-music');
     const musicBtn = document.getElementById('music-toggle');
+    const SONG_START_SEC = 40.0;
+    let songSeeked = false;
+
+    function playFromForty() {
+      bgMusic.muted = false;
+      try {
+        if (!songSeeked || bgMusic.currentTime < SONG_START_SEC) {
+          bgMusic.currentTime = SONG_START_SEC;
+          songSeeked = true;
+        }
+      } catch (e) {}
+      bgMusic.play().then(() => {
+        musicBtn.textContent = '🎵';
+      }).catch(() => {
+        musicBtn.textContent = '🔇';
+      });
+    }
+
+    bgMusic.addEventListener('loadedmetadata', () => {
+      try { bgMusic.currentTime = SONG_START_SEC; songSeeked = true; } catch (e) {}
+    });
+
     musicBtn.addEventListener('click', () => {
       if (bgMusic.paused) {
-        bgMusic.play().then(() => { musicBtn.textContent = '🎵'; }).catch(() => {});
+        playFromForty();
       } else {
         bgMusic.pause();
         musicBtn.textContent = '🔇';
@@ -833,8 +920,8 @@
     let gParticles = [], glitterActive = true;
     function resizeGlitter() { glitterCanvas.width = window.innerWidth; glitterCanvas.height = window.innerHeight; }
     resizeGlitter(); window.addEventListener('resize', resizeGlitter);
-    for (let i = 0; i < 200; i++) {
-      gParticles.push({ x: Math.random()*window.innerWidth, y: Math.random()*window.innerHeight, r: Math.random()*2.3+0.6, phase: Math.random()*6.28, speed: 0.03+Math.random()*0.07, hue: Math.random()>0.3?'#fff0bd':'#82f0cc' });
+    for (let i = 0; i < 190; i++) {
+      gParticles.push({ x: Math.random()*window.innerWidth, y: Math.random()*window.innerHeight, r: Math.random()*2.2+0.6, phase: Math.random()*6.28, speed: 0.03+Math.random()*0.07, hue: Math.random()>0.3?'#fff0bd':'#82f0cc' });
     }
     function drawGlitter() {
       if (!glitterActive) return;
@@ -912,28 +999,29 @@
     });
     document.getElementById('glitter-btn').addEventListener('click', addGlitterBurst);
 
+    /* Unfold 4-Flap Royal Envelope + Play Song at 40s + Sparkle Ring Burst */
     const openingOverlay = document.getElementById('opening-overlay');
     let opened = false;
     function openInvite() {
       if (opened) return;
       opened = true;
       window.scrollTo(0, 0);
-      bgMusic.play().then(() => { musicBtn.textContent = '🎵'; }).catch(() => {});
-      addGlitterBurst();
-      pourFlowers(36);
+      playFromForty();
+      burstSparkles(window.innerWidth / 2, window.innerHeight / 2, 70);
+      pourFlowers(38);
       openingOverlay.classList.add('opened');
       document.body.classList.remove('locked');
       setTimeout(() => {
         mountVideo('video-haldi', MEDIA_CONFIG.haldi);
         mountVideo('video-sangeet', MEDIA_CONFIG.sangeet);
         mountVideo('video-phere', MEDIA_CONFIG.phere);
-      }, 400);
+      }, 450);
       setTimeout(() => {
         openingOverlay.classList.add('done');
         glitterActive = false;
         window.scrollTo(0, 0);
         updateSideScrollCue();
-      }, 950);
+      }, 1100);
     }
     document.getElementById('open-trigger').addEventListener('click', openInvite);
     openingOverlay.addEventListener('click', openInvite);
@@ -1007,5 +1095,3 @@
   </script>
 </body>
 </html>
-    
-    
