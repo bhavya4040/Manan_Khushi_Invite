@@ -921,6 +921,7 @@
     const aCtx = ambCanvas.getContext('2d');
     let aParticles = [];
     let ambientTwinkles = [];
+    let opened = false;
     function resizeAmbient() { ambCanvas.width = window.innerWidth; ambCanvas.height = window.innerHeight; }
     resizeAmbient(); window.addEventListener('resize', resizeAmbient);
 
@@ -988,7 +989,6 @@
 
     /* Open Olive Botanical Doors + Parting Cream Curtains */
     const openingOverlay = document.getElementById('opening-overlay');
-    let opened = false;
     function openInvite(e) {
       if (e && e.cancelable && e.type === 'touchend') e.preventDefault();
       if (opened) return;
