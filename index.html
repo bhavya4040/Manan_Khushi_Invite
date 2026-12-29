@@ -17,6 +17,7 @@
       --olive: #475d39;
       --olive-mid: #5b7249;
       --sage: #7e936d;
+      --sage-soft: #e2eadb;
       --champagne: #e9dcc6;
       --cream: #f8f2e8;
       --ivory: #fffdf9;
@@ -54,7 +55,7 @@
     /* Floating Controls */
     #music-toggle {
       position: fixed; top: 14px; left: 14px; z-index: 420; width: 40px; height: 40px;
-      border-radius: 50%; border: 1.4px solid var(--gold); background: rgba(255, 253, 249, 0.92);
+      border-radius: 50%; border: 1.4px solid var(--gold); background: rgba(255, 253, 249, 0.94);
       color: var(--olive-deep); font-size: 17px; display: flex; align-items: center;
       justify-content: center; cursor: pointer; backdrop-filter: blur(10px);
       box-shadow: 0 6px 20px rgba(42, 58, 34, 0.18);
@@ -80,7 +81,7 @@
 
     .lang-toggle {
       position: fixed; top: 14px; right: 16px; z-index: 420; display: flex; gap: 2px;
-      background: rgba(255, 253, 249, 0.92); backdrop-filter: blur(10px);
+      background: rgba(255, 253, 249, 0.94); backdrop-filter: blur(10px);
       border: 1.4px solid var(--gold); border-radius: 999px; padding: 3px 5px;
       box-shadow: 0 6px 20px rgba(42, 58, 34, 0.16);
     }
@@ -90,6 +91,7 @@
     }
     .lang-btn.active { background: var(--olive); color: var(--ivory); }
 
+    /* Sparkles & Petals ON TOP of all cards */
     #ambient-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 360; }
     #flower-shower { position: fixed; inset: 0; pointer-events: none; z-index: 350; overflow: hidden; }
     .shower-flower { position: absolute; top: -48px; opacity: 0.95; animation: petalPour linear forwards; will-change: transform, opacity; }
@@ -100,7 +102,7 @@
     }
 
     /* ============================================================
-       OPENING: SPLIT OLIVE DOORS + HALF-PLAQUE + BEADED CURTAINS
+       OPENING: SPLIT OLIVE DOORS + CLEAN HALF-PLAQUE + BEADED CURTAINS
        ============================================================ */
     #opening-overlay {
       position: fixed; inset: 0; z-index: 300; overflow: hidden;
@@ -130,48 +132,59 @@
       transition: transform 1.05s cubic-bezier(0.65, 0, 0.25, 1);
       overflow: hidden;
     }
-    .olive-door-left { left: 0; border-right: 1.5px solid #2b3822; }
-    .olive-door-right { right: 0; border-left: 1.5px solid #2b3822; }
+    /* NO black border cutting through the plaque */
+    .olive-door-left { left: 0; border-right: none; box-shadow: inset -10px 0 22px rgba(25, 36, 20, 0.1); }
+    .olive-door-right { right: 0; border-left: none; box-shadow: inset 10px 0 22px rgba(25, 36, 20, 0.1); }
     #opening-overlay.opened .olive-door-left { transform: translateX(-105%); }
     #opening-overlay.opened .olive-door-right { transform: translateX(105%); }
 
     .door-botanical { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.42; pointer-events: none; }
 
-    /* Scalloped plaque physically split across left & right doors */
     .plaque-half {
       position: absolute; top: 50%; width: 224px; height: 224px;
       transform: translateY(-50%); pointer-events: none; z-index: 5;
-      filter: drop-shadow(0 10px 22px rgba(22, 32, 18, 0.42));
+      filter: drop-shadow(0 8px 20px rgba(22, 32, 18, 0.35));
     }
     .plaque-half-left { right: -112px; }
     .plaque-half-right { left: -112px; }
 
     #glitter-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 6; pointer-events: none; }
-    
+
+    /* ============================================================
+       GARDEN HERO (FRAMED + DRAPED VALANCE + FOUNTAIN)
+       ============================================================ */
     main { position: relative; z-index: 10; width: 100%; max-width: 500px; margin: 0 auto; padding-bottom: 84px; }
 
     .garden-hero {
       position: relative; min-height: 94vh; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; padding: 112px 20px 148px; text-align: center;
+      align-items: center; justify-content: center; padding: 104px 16px 148px; text-align: center;
       overflow: hidden;
       background: radial-gradient(ellipse at 50% 35%, #fcf8f0 0%, #f1e7d5 62%, #e2d4bc 100%);
       border-bottom: 1px solid rgba(201, 166, 107, 0.45);
     }
-    .hero-valance { position: absolute; top: 0; left: 0; width: 100%; height: 122px; pointer-events: none; z-index: 1; }
+    .hero-valance { position: absolute; top: 0; left: 0; width: 100%; height: 120px; pointer-events: none; z-index: 1; }
     .hero-garden-base { position: absolute; bottom: 0; left: 0; width: 100%; height: 150px; pointer-events: none; z-index: 1; }
 
-    .hero-inner { position: relative; z-index: 2; width: 100%; }
-    .tiny-heart { font-size: 13px; color: var(--olive-deep); margin-bottom: 6px; }
+    .hero-inner {
+      position: relative; z-index: 2; width: 100%; max-width: 400px;
+      border: 1.5px solid rgba(201, 166, 107, 0.68);
+      border-radius: 26px;
+      padding: 28px 16px 24px;
+      background: rgba(255, 253, 249, 0.62);
+      backdrop-filter: blur(4px);
+      box-shadow: 0 14px 36px rgba(42, 58, 34, 0.1), inset 0 0 0 5px rgba(201, 166, 107, 0.14);
+    }
+    .tiny-heart { font-size: 14px; color: var(--olive-deep); margin-bottom: 4px; }
     .inv-item { display: inline-block; white-space: nowrap; margin: 2px 6px; }
     .invocation-row { font-family: 'Noto Serif Devanagari', serif; font-size: 12.5px; line-height: 1.75; color: var(--olive-mid); display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 6px; margin-bottom: 10px; }
     .hero-eyebrow { font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif; font-size: 18px; font-style: italic; font-weight: 600; color: var(--gold-dark); margin-bottom: 6px; }
 
-    .hero-couple-name { font-family: 'Great Vibes', cursive; font-size: clamp(50px, 14vw, 72px); line-height: 1.12; color: var(--olive-deep); padding: 2px 16px; }
+    .hero-couple-name { font-family: 'Great Vibes', 'Noto Serif Devanagari', cursive, serif; font-size: clamp(46px, 13vw, 66px); line-height: 1.18; color: var(--olive-deep); padding: 2px 12px; text-shadow: 0 2px 12px rgba(201, 166, 107, 0.25); }
     .hero-parents { font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif; font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); max-width: 320px; margin: 0 auto 6px; }
-    .hero-amp { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-style: italic; color: var(--gold-dark); margin: 4px 0; }
+    .hero-amp { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-style: italic; color: var(--gold-dark); margin: 2px 0; }
 
     .gold-rule { width: 112px; height: 1.2px; margin: 16px auto; background: linear-gradient(90deg, transparent, var(--gold), var(--olive-mid), var(--gold), transparent); }
-    .scroll-cue { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 16px; color: var(--olive); font-size: 14.5px; font-weight: 600; text-decoration: none; animation: bounceCue 1.8s ease-in-out infinite; }
+    .scroll-cue { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 14px; color: var(--olive); font-size: 14.5px; font-weight: 600; text-decoration: none; animation: bounceCue 1.8s ease-in-out infinite; }
     @keyframes bounceCue { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
 
     .section-wrap { padding: 24px 14px; scroll-margin-top: 64px; }
@@ -229,12 +242,23 @@
     .cd-lbl { font-size: 10.5px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-soft); margin-top: 4px; }
     body.lang-hi .cd-lbl { letter-spacing: 0; font-size: 11.5px; text-transform: none; }
 
-    /* Program Timeline */
-    .day-badge { display: inline-block; margin: 10px auto 16px; padding: 8px 22px; border-radius: 999px; background: var(--olive); color: var(--gold-light); font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif; font-size: 20px; font-weight: 700; border: 1px solid var(--gold); }
+    /* Rich Alternating Program Timeline with Emojis */
+    .day-badge { display: inline-block; margin: 10px auto 16px; padding: 8px 22px; border-radius: 999px; background: var(--olive); color: var(--gold-light); font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif; font-size: 20px; font-weight: 700; border: 1.5px solid var(--gold); }
     .prog-timeline { position: relative; max-width: 370px; margin: 0 auto 14px; padding: 4px 0; }
-    .prog-timeline::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; transform: translateX(-50%); background: linear-gradient(180deg, transparent, var(--gold) 10%, var(--sage) 50%, var(--gold) 90%, transparent); }
-    .prog-item { position: relative; z-index: 2; margin: 0 auto 14px; padding: 15px 14px; border-radius: 16px; background: #fcf9f3; border: 1px solid rgba(201, 166, 107, 0.55); box-shadow: 0 6px 18px rgba(42, 58, 34, 0.08); }
-    .prog-time { display: inline-block; font-size: 13px; font-weight: 600; color: var(--gold-dark); background: rgba(201, 166, 107, 0.16); padding: 3px 12px; border-radius: 999px; margin-bottom: 5px; }
+    .prog-timeline::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 2.5px; transform: translateX(-50%); background: linear-gradient(180deg, transparent, var(--gold) 10%, var(--sage) 50%, var(--gold) 90%, transparent); }
+    .prog-item {
+      position: relative; z-index: 2; margin: 0 auto 16px; padding: 18px 16px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #fffdf9 0%, #f3ead8 100%);
+      border: 1.5px solid #c9a66b;
+      box-shadow: 0 10px 24px rgba(42, 58, 34, 0.12);
+    }
+    .prog-item:nth-of-type(even) {
+      background: linear-gradient(135deg, #f4f7f0 0%, #e4ecdc 100%);
+      border-color: #7e936d;
+    }
+    .prog-emoji { font-size: 30px; line-height: 1; margin-bottom: 6px; }
+    .prog-time { display: inline-block; font-size: 13px; font-weight: 600; color: var(--gold-dark); background: rgba(201, 166, 107, 0.18); padding: 3px 12px; border-radius: 999px; margin-bottom: 5px; }
     .prog-name { font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', serif; font-size: 23px; font-weight: 700; color: var(--olive-deep); line-height: 1.3; }
     .prog-sub { display: block; font-size: 14.5px; font-weight: 500; color: var(--ink-soft); }
 
@@ -295,12 +319,11 @@
   <canvas id="ambient-canvas"></canvas>
   <div id="flower-shower"></div>
 
-  <!-- EXACT DITTO OPENING: SPLIT OLIVE DOORS + HALF PLAQUE + BEADED CURTAINS -->
+  <!-- SPLIT OLIVE BOTANICAL DOORS + CLEAN HALF-PLAQUE + BEADED CURTAINS -->
   <div id="opening-overlay" onclick="openInvite()">
     <div class="cream-curtain cream-curtain-left"></div>
     <div class="cream-curtain cream-curtain-right"></div>
 
-    <!-- Left Olive Door + Left Half of Scalloped Plaque -->
     <div class="olive-door olive-door-left">
       <svg class="door-botanical" viewBox="0 0 220 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
         <path d="M-10 80 C40 120, 70 180, 30 250" fill="none" stroke="#efe0bc" stroke-width="1.5"/>
@@ -319,7 +342,6 @@
       </svg>
     </div>
 
-    <!-- Right Olive Door + Right Half of Scalloped Plaque -->
     <div class="olive-door olive-door-right">
       <svg class="door-botanical" viewBox="0 0 220 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
         <g transform="translate(220,0) scale(-1,1)">
@@ -342,11 +364,11 @@
 
     <canvas id="glitter-canvas"></canvas>
   </div>
-    <main>
+
+  <main>
     <section class="garden-hero" id="sec-hero">
-      <!-- Draped Cream Top Valance -->
-      <svg class="hero-valance" viewBox="0 0 500 122" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M0,0 L500,0 L500,42 Q375,118 250,52 Q125,118 0,42 Z" fill="#e6d8c0" opacity="0.7"/>
+      <svg class="hero-valance" viewBox="0 0 500 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,0 L500,0 L500,42 Q375,118 250,52 Q125,118 0,42 Z" fill="#e6d8c0" opacity="0.72"/>
         <path d="M0,0 L500,0 L500,32 Q375,100 250,40 Q125,100 0,32 Z" fill="none" stroke="#c9a66b" stroke-width="1.3"/>
       </svg>
 
@@ -383,7 +405,6 @@
         </a>
       </div>
 
-      <!-- Garden Courtyard Base: Stone Fountain, Cypress Trees & Blush Roses -->
       <svg class="hero-garden-base" viewBox="0 0 500 150" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
         <ellipse cx="38" cy="116" rx="18" ry="44" fill="#607550" opacity="0.58"/>
         <ellipse cx="462" cy="116" rx="18" ry="44" fill="#607550" opacity="0.58"/>
@@ -468,25 +489,54 @@
         </div>
       </div>
     </section>
-        <section class="section-wrap" id="sec-itinerary">
+
+    <section class="section-wrap" id="sec-itinerary">
       <div class="ivory-card reveal">
         <div class="sec-eyebrow" data-en="Program Timeline" data-hi="संस्कार बेलाएं...">संस्कार बेलाएं...</div>
 
         <div class="day-badge" data-en="Sunday, 24 January 2027" data-hi="रविवार, 24 जनवरी 2027">रविवार, 24 जनवरी 2027</div>
         <div class="prog-timeline">
-          <div class="prog-item"><div class="prog-time" data-en="9:00 AM" data-hi="प्रातः 9:00 बजे">प्रातः 9:00 बजे</div><div class="prog-name" data-en="Ganesh Pujan &amp; Chak" data-hi="श्री गणेश पूजन व चाक">श्री गणेश पूजन व चाक</div></div>
-          <div class="prog-item"><div class="prog-time" data-en="11:00 AM" data-hi="प्रातः 11:00 बजे">प्रातः 11:00 बजे</div><div class="prog-name" data-en="Vira Badhai" data-hi="विरा बधाई">विरा बधाई</div></div>
-          <div class="prog-item"><div class="prog-time" data-en="1:00 PM" data-hi="दोप. 1:00 बजे">दोप. 1:00 बजे</div><div class="prog-name" data-en="Haldi<span class='prog-sub'>(Carnival)</span>" data-hi="हल्दी<span class='prog-sub'>(कार्निवल)</span>">हल्दी<span class="prog-sub">(कार्निवल)</span></div></div>
-          <div class="prog-item"><div class="prog-time" data-en="7:00 PM" data-hi="सायं 7:00 बजे">सायं 7:00 बजे</div><div class="prog-name" data-en="Sangeet Nisha DJ Night" data-hi="संगीत निशा डी.जे. नाईट">संगीत निशा डी.जे. नाईट</div></div>
+          <div class="prog-item">
+            <div class="prog-emoji">🪔</div>
+            <div class="prog-time" data-en="9:00 AM" data-hi="प्रातः 9:00 बजे">प्रातः 9:00 बजे</div>
+            <div class="prog-name" data-en="Ganesh Pujan &amp; Chak" data-hi="श्री गणेश पूजन व चाक">श्री गणेश पूजन व चाक</div>
+          </div>
+          <div class="prog-item">
+            <div class="prog-emoji">🎊</div>
+            <div class="prog-time" data-en="11:00 AM" data-hi="प्रातः 11:00 बजे">प्रातः 11:00 बजे</div>
+            <div class="prog-name" data-en="Vira Badhai" data-hi="विरा बधाई">विरा बधाई</div>
+          </div>
+          <div class="prog-item">
+            <div class="prog-emoji">🌼</div>
+            <div class="prog-time" data-en="1:00 PM" data-hi="दोप. 1:00 बजे">दोप. 1:00 बजे</div>
+            <div class="prog-name" data-en="Haldi<span class='prog-sub'>(Carnival)</span>" data-hi="हल्दी<span class='prog-sub'>(कार्निवल)</span>">हल्दी<span class="prog-sub">(कार्निवल)</span></div>
+          </div>
+          <div class="prog-item">
+            <div class="prog-emoji">🎶</div>
+            <div class="prog-time" data-en="7:00 PM" data-hi="सायं 7:00 बजे">सायं 7:00 बजे</div>
+            <div class="prog-name" data-en="Sangeet Nisha DJ Night" data-hi="संगीत निशा डी.जे. नाईट">संगीत निशा डी.जे. नाईट</div>
+          </div>
         </div>
 
         <div class="gold-rule"></div>
 
         <div class="day-badge" data-en="Monday, 25 January 2027" data-hi="सोमवार, 25 जनवरी 2027">सोमवार, 25 जनवरी 2027</div>
         <div class="prog-timeline">
-          <div class="prog-item"><div class="prog-time" data-en="10:00 AM" data-hi="प्रातः 10:00 बजे">प्रातः 10:00 बजे</div><div class="prog-name" data-en="Var Nikasi &amp; Procession" data-hi="वर निकासी एवं प्रोसेशन">वर निकासी एवं प्रोसेशन</div></div>
-          <div class="prog-item"><div class="prog-time" data-en="12:15 PM" data-hi="दोप. 12:15 बजे">दोप. 12:15 बजे</div><div class="prog-name" data-en="Ashirwad Samaroh &amp; Swaruchibhoj" data-hi="आशीर्वाद समारोह एवं स्वरूचिभोज">आशीर्वाद समारोह एवं स्वरूचिभोज</div></div>
-          <div class="prog-item"><div class="prog-time" data-en="Afternoon" data-hi="दोपहर में">दोपहर में</div><div class="prog-name" data-en="Shubh Lagna<span class='prog-sub'>(Musical Phere)</span>" data-hi="शुभ लग्न<span class='prog-sub'>(म्यूजिकल फेरे)</span>">शुभ लग्न<span class="prog-sub">(म्यूजिकल फेरे)</span></div></div>
+          <div class="prog-item">
+            <div class="prog-emoji">🐎</div>
+            <div class="prog-time" data-en="10:00 AM" data-hi="प्रातः 10:00 बजे">प्रातः 10:00 बजे</div>
+            <div class="prog-name" data-en="Var Nikasi &amp; Procession" data-hi="वर निकासी एवं प्रोसेशन">वर निकासी एवं प्रोसेशन</div>
+          </div>
+          <div class="prog-item">
+            <div class="prog-emoji">🍽️</div>
+            <div class="prog-time" data-en="12:15 PM" data-hi="दोप. 12:15 बजे">दोप. 12:15 बजे</div>
+            <div class="prog-name" data-en="Ashirwad Samaroh &amp; Swaruchibhoj" data-hi="आशीर्वाद समारोह एवं स्वरूचिभोज">आशीर्वाद समारोह एवं स्वरूचिभोज</div>
+          </div>
+          <div class="prog-item">
+            <div class="prog-emoji">🔥</div>
+            <div class="prog-time" data-en="Afternoon" data-hi="दोपहर में">दोपहर में</div>
+            <div class="prog-name" data-en="Shubh Lagna<span class='prog-sub'>(Musical Phere)</span>" data-hi="शुभ लग्न<span class='prog-sub'>(म्यूजिकल फेरे)</span>">शुभ लग्न<span class="prog-sub">(म्यूजिकल फेरे)</span></div>
+          </div>
         </div>
 
         <div class="next-sec-wrap">
@@ -626,7 +676,8 @@
   </main>
 
   <footer data-en="With love, Manan &amp; Khushi" data-hi="सप्रेम, मनन एवं खुशी">सप्रेम, मनन एवं खुशी</footer>
-    <script>
+
+  <script>
     const MEDIA_CONFIG = {
       haldi: "https://player.cloudinary.com/embed/?cloud_name=tiwhmdbf&public_id=authenticated_video_d31df7e1ea830352a54fa9c4a9c2222ede7c26f59afa6922329415aa0790cfc6&autoplay=true&muted=true&loop=true&controls=false",
       sangeet: "https://player.cloudinary.com/embed/?cloud_name=tiwhmdbf&public_id=authenticated_video_8c8f2146632082e7bb73439b89b5a803bc4836be366f1fc72fe30d66d350f29b&autoplay=true&muted=true&loop=true&controls=false",
