@@ -143,7 +143,7 @@
     /* Seamless floating luxury crest on top of the doors — NO cut/gap through text! */
     .opening-crest-wrap {
       position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-      z-index: 8; pointer-events: none;
+      z-index: 8; pointer-events: auto; cursor: pointer;
       width: min(82vw, 270px); text-align: center;
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
     }
@@ -381,7 +381,7 @@
   <div id="flower-shower"></div>
 
   <!-- SPLIT OLIVE BOTANICAL DOORS + SEAMLESS LUXURY M&K CREST -->
-  <div id="opening-overlay" onclick="openInvite()">
+  <div id="opening-overlay">
     <div class="cream-curtain cream-curtain-left"></div>
     <div class="cream-curtain cream-curtain-right"></div>
 
@@ -989,26 +989,37 @@
     /* Open Olive Botanical Doors + Parting Cream Curtains */
     const openingOverlay = document.getElementById('opening-overlay');
     let opened = false;
-    function openInvite() {
+    function openInvite(e) {
+      if (e && e.cancelable && e.type === 'touchend') e.preventDefault();
       if (opened) return;
       opened = true;
-      window.scrollTo(0, 0);
-      playFromForty();
-      burstSparkles(window.innerWidth/2, window.innerHeight/2, 80);
-      pourFlowers(36);
+      // Open the doors immediately before anything else
       openingOverlay.classList.add('opened');
       document.body.classList.remove('locked');
+      try { window.scrollTo(0, 0); } catch (err) {}
+      try { playFromForty(); } catch (err) {}
+      try { burstSparkles(window.innerWidth/2, window.innerHeight/2, 80); } catch (err) {}
+      try { pourFlowers(36); } catch (err) {}
       setTimeout(() => {
-        mountVideo('video-haldi', MEDIA_CONFIG.haldi);
-        mountVideo('video-sangeet', MEDIA_CONFIG.sangeet);
-        mountVideo('video-phere', MEDIA_CONFIG.phere);
+        try {
+          mountVideo('video-haldi', MEDIA_CONFIG.haldi);
+          mountVideo('video-sangeet', MEDIA_CONFIG.sangeet);
+          mountVideo('video-phere', MEDIA_CONFIG.phere);
+        } catch (err) {}
       }, 500);
       setTimeout(() => {
         openingOverlay.classList.add('done');
         glitterActive = false;
-        window.scrollTo(0, 0);
-        updateSideScrollCue();
+        try { window.scrollTo(0, 0); } catch (err) {}
+        try { updateSideScrollCue(); } catch (err) {}
       }, 1600);
+    }
+    openingOverlay.addEventListener('click', openInvite);
+    openingOverlay.addEventListener('touchend', openInvite, { passive: false });
+    const crestEl = document.querySelector('.opening-crest-wrap');
+    if (crestEl) {
+      crestEl.addEventListener('click', openInvite);
+      crestEl.addEventListener('touchend', openInvite, { passive: false });
     }
 
     /* Heart-Shaped Glittery Gold-Olive Scratch-to-Reveal Card */
