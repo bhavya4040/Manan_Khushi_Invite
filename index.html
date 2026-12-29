@@ -454,6 +454,63 @@
       background: var(--olive); color: var(--gold-light);
       font-size: 17px; border-top: 2px solid var(--gold);
     }
+
+    /* Flower Blessing & Sparkle Floating Action Buttons */
+    .varsha-fab {
+      position: fixed; bottom: 18px; left: 16px; z-index: 420; width: 50px; height: 50px;
+      border-radius: 50%; border: 1.8px solid var(--gold-bright);
+      background: linear-gradient(135deg, #536b42, #2e4024); color: var(--gold-light);
+      font-size: 24px; display: flex; align-items: center; justify-content: center; cursor: pointer;
+      box-shadow: 0 10px 24px rgba(36, 53, 27, 0.35), 0 0 14px rgba(201, 162, 85, 0.38);
+      transition: transform 0.18s ease;
+    }
+    .varsha-fab:active { transform: scale(0.9); }
+
+    .glitter-fab {
+      position: fixed; bottom: 18px; right: 16px; z-index: 420; width: 50px; height: 50px;
+      border-radius: 50%; border: 1.8px solid var(--gold-bright);
+      background: linear-gradient(135deg, #fffdf8, #f2e2bb); color: var(--gold-dark);
+      font-size: 22px; display: flex; align-items: center; justify-content: center; cursor: pointer;
+      box-shadow: 0 10px 24px rgba(36, 53, 27, 0.28), 0 0 14px rgba(242, 207, 120, 0.48);
+      transition: transform 0.18s ease;
+    }
+    .glitter-fab:active { transform: scale(0.9); }
+
+    #flower-shower { position: fixed; inset: 0; pointer-events: none; z-index: 380; overflow: hidden; }
+    .shower-flower { position: absolute; top: -48px; opacity: 0.96; animation: petalPour linear forwards; will-change: transform, opacity; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.18)); }
+    @keyframes petalPour {
+      0% { transform: translateY(-40px) translateX(0) rotate(0deg) scale(0.8); opacity: 0; }
+      10% { opacity: 0.96; } 88% { opacity: 0.92; }
+      100% { transform: translateY(108vh) translateX(var(--drift, 40px)) rotate(var(--spin, 420deg)) scale(1.06); opacity: 0; }
+    }
+
+    /* Elder-friendly Next Page Scroll Button on each section */
+    .next-sec-wrap { text-align: center; margin-top: 22px; }
+    .next-sec-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 24px; border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      background: rgba(255, 253, 248, 0.92);
+      color: var(--olive-deep);
+      font-size: 15px; font-weight: 700; text-decoration: none;
+      box-shadow: 0 8px 20px rgba(44, 62, 35, 0.16);
+      animation: bounceCue 1.8s ease-in-out infinite;
+    }
+    @keyframes bounceCue { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+
+    /* Side Scroll Pill */
+    .side-scroll-cue {
+      position: fixed; right: 10px; top: 50%; transform: translateY(-50%); z-index: 410;
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+      padding: 9px 6px; border-radius: 999px;
+      border: 1.4px solid var(--gold); background: rgba(255, 253, 248, 0.92);
+      color: var(--olive-deep); cursor: pointer; opacity: 0; pointer-events: none;
+      transition: opacity 0.45s ease; box-shadow: 0 6px 18px rgba(44, 62, 35, 0.18);
+    }
+    .side-scroll-cue.visible { opacity: 1; pointer-events: auto; }
+    .side-scroll-cue .side-text { writing-mode: vertical-rl; font-size: 11px; font-weight: 700; }
+    .side-scroll-cue .side-arrow { font-size: 15px; animation: bounceCue 1.4s ease-in-out infinite; }
+
   </style>
 </head>
 <body class="locked lang-hi">
@@ -469,6 +526,14 @@
     <button class="lang-btn" id="btn-en" type="button">EN</button>
   </div>
 
+  <button type="button" class="varsha-fab" id="varsha-btn" aria-label="Shower flowers" title="Shower Flowers">🌼</button>
+  <button type="button" class="glitter-fab" id="glitter-btn" aria-label="Add glitter" title="Add Glitter">✨</button>
+  <button type="button" class="side-scroll-cue" id="side-scroll-cue" aria-label="Scroll down">
+    <span class="side-text" data-en="SCROLL" data-hi="स्क्रॉल">स्क्रॉल</span>
+    <span class="side-arrow">↓</span>
+  </button>
+
+  <div id="flower-shower"></div>
   <!-- Continuous Floating Glitter + Fireworks Explosion Canvas -->
   <canvas id="fx-canvas"></canvas>
 
@@ -576,6 +641,7 @@
           <h1 class="script-title" data-en="Manan &amp; Khushi" data-hi="मनन एवं खुशी">मनन एवं खुशी</h1>
           <div class="hero-meta" data-en="📅 24 &amp; 25 January 2027" data-hi="📅 24 एवं 25 जनवरी 2027">📅 24 एवं 25 जनवरी 2027</div>
           <div class="hero-city" data-en="📍 Jaora, Madhya Pradesh" data-hi="📍 जावरा, मध्य प्रदेश">📍 जावरा, मध्य प्रदेश</div>
+          <div class="next-sec-wrap"><a href="#sec-invite" class="next-sec-btn"><span data-en="Scroll Down" data-hi="नीचे स्क्रॉल करें">नीचे स्क्रॉल करें</span><span>↓</span></a></div>
         </div>
       </div>
     </section>
@@ -626,6 +692,7 @@
           </div>
           <div class="scroll-rod"></div>
         </div>
+        <div class="next-sec-wrap"><a href="#sec-save-date" class="next-sec-btn"><span data-en="Next: Save the Date" data-hi="नीचे स्क्रॉल करें">नीचे स्क्रॉल करें</span><span>↓</span></a></div>
       </div>
     </section>
 
@@ -698,6 +765,7 @@
             <span data-en="Add to Calendar" data-hi="कैलेंडर में जोड़ें">कैलेंडर में जोड़ें</span>
           </button>
         </div>
+        <div class="next-sec-wrap"><a href="#sec-events" class="next-sec-btn"><span data-en="Next: Events" data-hi="नीचे स्क्रॉल करें">नीचे स्क्रॉल करें</span><span>↓</span></a></div>
       </div>
     </section>
 
@@ -802,6 +870,7 @@
             </div>
           </div>
         </div>
+        <div class="next-sec-wrap"><a href="#sec-story" class="next-sec-btn"><span data-en="Next: Our Story" data-hi="नीचे स्क्रॉल करें">नीचे स्क्रॉल करें</span><span>↓</span></a></div>
       </div>
     </section>
 
@@ -855,6 +924,7 @@
             </div>
           </div>
         </div>
+        <div class="next-sec-wrap"><a href="#sec-venue" class="next-sec-btn"><span data-en="Next: Venue" data-hi="नीचे स्क्रॉल करें">नीचे स्क्रॉल करें</span><span>↓</span></a></div>
       </div>
     </section>
 
@@ -1070,9 +1140,11 @@
       document.body.classList.remove('locked');
       try { startMusic(); } catch (e) {}
       explodeFireworks(window.innerWidth / 2, window.innerHeight / 2, 62);
+      pourFlowers(30);
       setTimeout(() => {
         doorOverlay.classList.add('done');
         window.scrollTo(0, 0);
+        updateSideScrollCue();
       }, 920);
     }
     knockerBtn.addEventListener('click', openDoors);
@@ -1156,6 +1228,65 @@
     btnHi.addEventListener('click', () => setLang('hi'));
     btnEn.addEventListener('click', () => setLang('en'));
     setLang('hi');
+
+    /* Flower Shower Function */
+    function pourFlowers(count = 42) {
+      const container = document.getElementById('flower-shower');
+      if (!container) return;
+      const palettes = [
+        ['#f5c542', '#f08a24', '#a84312'],
+        ['#fff3cc', '#d4af50', '#8c6a28'],
+        ['#f2d5cf', '#d6a49a', '#a86d62'],
+        ['#d7e3cc', '#6d855b', '#e6c98e']
+      ];
+      for (let i = 0; i < count; i++) {
+        const f = document.createElement('div');
+        f.className = 'shower-flower';
+        const [outer, inner, center] = palettes[Math.floor(Math.random() * palettes.length)];
+        const size = 18 + Math.random() * 14;
+        f.style.width = size + 'px'; f.style.height = size + 'px';
+        f.style.left = Math.random() * 100 + 'vw';
+        const dur = 3.2 + Math.random() * 2.8;
+        f.style.animationDuration = dur + 's';
+        f.style.animationDelay = (Math.random() * 0.9) + 's';
+        f.style.setProperty('--drift', (Math.random() * 130 - 65) + 'px');
+        f.style.setProperty('--spin', (240 + Math.random() * 360) + 'deg');
+        f.innerHTML = `<svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg"><g transform="translate(18,18)">
+          <ellipse cx="0" cy="-9" rx="5.2" ry="8" fill="${outer}" stroke="${inner}" stroke-width="0.6"/>
+          <ellipse cx="0" cy="-9" rx="5.2" ry="8" fill="${outer}" stroke="${inner}" stroke-width="0.6" transform="rotate(72)"/>
+          <ellipse cx="0" cy="-9" rx="5.2" ry="8" fill="${outer}" stroke="${inner}" stroke-width="0.6" transform="rotate(144)"/>
+          <ellipse cx="0" cy="-9" rx="5.2" ry="8" fill="${outer}" stroke="${inner}" stroke-width="0.6" transform="rotate(216)"/>
+          <ellipse cx="0" cy="-9" rx="5.2" ry="8" fill="${outer}" stroke="${inner}" stroke-width="0.6" transform="rotate(288)"/>
+          <circle cx="0" cy="0" r="3.6" fill="${center}"/>
+        </g></svg>`;
+        container.appendChild(f);
+        setTimeout(() => f.remove(), (dur + 1.2) * 1000);
+      }
+    }
+
+    function addGlitterBurst() {
+      const w = window.innerWidth, h = window.innerHeight;
+      [[0.25,0.25],[0.75,0.28],[0.5,0.45],[0.3,0.68],[0.7,0.72]].forEach(([px,py]) =>
+        explodeFireworks(w * px, h * py, 28)
+      );
+    }
+
+    document.getElementById('varsha-btn').addEventListener('click', () => {
+      pourFlowers(44);
+      explodeFireworks(42, window.innerHeight - 42, 24);
+    });
+    document.getElementById('glitter-btn').addEventListener('click', addGlitterBurst);
+
+    /* Side Scroll Pill for Elders */
+    const sideScrollCue = document.getElementById('side-scroll-cue');
+    function updateSideScrollCue() {
+      if (!doorsOpened || !sideScrollCue) return;
+      const nearBottom = (window.innerHeight + window.scrollY) >= (document.body.offsetHeight - 140);
+      sideScrollCue.classList.toggle('visible', !nearBottom);
+    }
+    sideScrollCue.addEventListener('click', () => window.scrollBy({ top: Math.round(window.innerHeight * 0.78), behavior: 'smooth' }));
+    window.addEventListener('scroll', updateSideScrollCue, { passive: true });
+
   </script>
 </body>
 </html>
