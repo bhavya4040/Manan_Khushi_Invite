@@ -178,7 +178,8 @@
       position: relative;
       min-height: 100vh;
       width: 100%;
-      padding: 72px 16px 56px;
+      scroll-margin-top: 64px;
+      padding: 84px 16px 56px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -242,7 +243,11 @@
       box-shadow: 0 22px 54px rgba(44, 62, 35, 0.16), inset 0 0 0 6px rgba(201, 162, 85, 0.2);
       text-align: center;
     }
-    .blessing-line { font-size: 14.5px; color: var(--olive); font-weight: 700; line-height: 1.9; margin-bottom: 8px; }
+        .blessing-line {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 10px;
+      font-size: 14px; color: var(--olive); font-weight: 700; line-height: 1.8; margin-bottom: 10px;
+    }
+    .blessing-line span { white-space: nowrap; }
     .shloka { font-size: 14.5px; color: var(--ink-soft); line-height: 1.85; margin: 10px 0 18px; }
     .hero-meta { font-size: 20px; font-weight: 700; color: var(--olive-deep); margin-top: 8px; }
     .hero-city { font-size: 17px; color: var(--gold-dark); font-weight: 600; margin-top: 4px; }
@@ -279,7 +284,7 @@
       text-align: center;
     }
     .couple-block h3 { font-size: 23px; font-weight: 700; color: var(--olive-deep); margin-bottom: 4px; }
-    .couple-block p { font-size: 15.5px; line-height: 1.75; color: var(--ink); }
+    .couple-block p { font-size: 14.5px; line-height: 1.8; color: var(--ink); text-align: center; overflow-wrap: break-word; }
     .scroll-venue { font-size: 16.5px; font-weight: 700; color: var(--gold-dark); margin-top: 8px; }
 
     /* ============================================================
@@ -389,13 +394,13 @@
        6. OUR STORY — CENTER-ALIGNED SWIPEABLE PHOTO TIMELINE
        ============================================================ */
     .story-track {
-      display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
-      padding: 16px 8% 20px; -webkit-overflow-scrolling: touch;
+      display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+      padding: 16px calc((100% - 88%) / 2) 20px; -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
     .story-track::-webkit-scrollbar { display: none; }
     .story-slide {
-      flex: 0 0 86%; max-width: 320px; scroll-snap-align: center;
+      flex: 0 0 88%; max-width: 340px; scroll-snap-align: center; margin: 0 auto;
       background: var(--ivory); color: var(--ink);
       border-radius: 20px; overflow: hidden; border: 1.8px solid var(--gold);
       box-shadow: 0 14px 32px rgba(44, 62, 35, 0.16); text-align: center;
@@ -556,7 +561,11 @@
       <div class="container fade-up">
         <div class="arch-frame">
           <div style="font-size: 24px; margin-bottom: 6px;">🙏✨</div>
-          <div class="blessing-line">॥ जय गुरू सौभाग्य ॥ • ॥ जय गुरू उमेश ॥ • ॥ श्री गणेशाय नमः ॥</div>
+          <div class="blessing-line">
+            <span>॥ जय गुरू सौभाग्य ॥</span>
+            <span>॥ जय गुरू उमेश ॥</span>
+            <span>॥ श्री गणेशाय नमः ॥</span>
+          </div>
           <div class="shloka">
             ॥ श्री महावीराय नमः ॥<br>
             मंगलम् भगवान वीरों, मंगलम् गौतम प्रभुः ।<br>
@@ -589,20 +598,24 @@
 
             <div class="couple-block">
               <h3 data-en="👑 Ayushman Manan" data-hi="👑 आयुष्मान मनन">👑 आयुष्मान मनन</h3>
-              <p data-en="Son of Smt. Sapna Ben &amp; Pankajkumarji Khemsara<br>Grandson of Smt. Manorama Ben &amp; Late Shri Hasmukhlalji Khemsara<br>Limdi (Guj.)"
-                 data-hi="सुपुत्र: श्रीमती सपना बेन – पंकजकुमारजी खेमसरा<br>सुपौत्र: श्रीमती मनोरमा बेन – स्व. श्री हसमुखलालजी खेमसरा<br>लिमड़ी (गुज.)">
-                सुपुत्र: श्रीमती सपना बेन – पंकजकुमारजी खेमसरा<br>
-                सुपौत्र: श्रीमती मनोरमा बेन – स्व. श्री हसमुखलालजी खेमसरा<br>
+              <p data-en="Son of:<br>Smt. Sapna Ben – Pankajkumarji Khemsara<br>Grandson of:<br>Smt. Manorama Ben – Late Shri Hasmukhlalji Khemsara<br>Limdi (Guj.)"
+                 data-hi="सुपुत्र:<br>श्रीमती सपना बेन – पंकजकुमारजी खेमसरा<br>सुपौत्र:<br>श्रीमती मनोरमा बेन – स्व. श्री हसमुखलालजी खेमसरा<br>लिमड़ी (गुज.)">
+                सुपुत्र:<br>
+                श्रीमती सपना बेन – पंकजकुमारजी खेमसरा<br>
+                सुपौत्र:<br>
+                श्रीमती मनोरमा बेन – स्व. श्री हसमुखलालजी खेमसरा<br>
                 लिमड़ी (गुज.)
               </p>
             </div>
 
             <div class="couple-block">
               <h3 data-en="💐 Ayushmati Khushi" data-hi="💐 आयुष्मति खुशी">💐 आयुष्मति खुशी</h3>
-              <p data-en="Daughter of Smt. Manisha Ben &amp; Shri Prafullkumarji Chhajed<br>Granddaughter of Late Smt. Sohan Ben &amp; Late Shri Sagarmalji Chhajed<br>Limdi (Guj.)"
-                 data-hi="सुपुत्री: श्रीमती मनीषा बेन – श्री प्रफुल्लकुमारजी छाजेड़<br>सुपौत्री: स्व. श्रीमती सोहन बेन – स्व. श्री सागरमलजी छाजेड़<br>लिमड़ी (गुज.)">
-                सुपुत्री: श्रीमती मनीषा बेन – श्री प्रफुल्लकुमारजी छाजेड़<br>
-                सुपौत्री: स्व. श्रीमती सोहन बेन – स्व. श्री सागरमलजी छाजेड़<br>
+              <p data-en="Daughter of:<br>Smt. Manisha Ben – Shri Prafullkumarji Chhajed<br>Granddaughter of:<br>Late Smt. Sohan Ben – Late Shri Sagarmalji Chhajed<br>Limdi (Guj.)"
+                 data-hi="सुपुत्री:<br>श्रीमती मनीषा बेन – श्री प्रफुल्लकुमारजी छाजेड़<br>सुपौत्री:<br>स्व. श्रीमती सोहन बेन – स्व. श्री सागरमलजी छाजेड़<br>लिमड़ी (गुज.)">
+                सुपुत्री:<br>
+                श्रीमती मनीषा बेन – श्री प्रफुल्लकुमारजी छाजेड़<br>
+                सुपौत्री:<br>
+                स्व. श्रीमती सोहन बेन – स्व. श्री सागरमलजी छाजेड़<br>
                 लिमड़ी (गुज.)
               </p>
             </div>
